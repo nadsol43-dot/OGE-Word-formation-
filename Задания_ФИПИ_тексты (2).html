@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задания ФИПИ · тексты с пропусками</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=RBIdTI9lBYFOMzv9U3OUixBKewsUyBG6Qe2ZlvRiyEahQJxlk-KFtfW7V_dF_YyAstKCFKC0QjUzIhJ8jH54-iaYav7Lgc8A7W-gtQ5KTrw6DMeQc0Y2j-loXY4OmLZQxEhfIjnBRCmkL_I3x3CXdQ" charset="UTF-8"></script><style>
+:root{
+  --ink:#16233a; --muted:#667085; --line:#e3e8ef; --bg:#f6f8fb; --card:#ffffff;
+  --blue:#2456e6; --blue-soft:#eef3ff; --green:#0e9f6e; --green-soft:#e9f9f2;
+  --red:#e02424; --red-soft:#fdecec; --amber:#b45309; --amber-soft:#fff5e6;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;transition:.15s}
+button:hover{border-color:#c8d2e0;background:#f2f6fc}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:#1c46c4}
+input[type=text]{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,86,230,.12)}
+
+/* ---------- шапка ---------- */
+header{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2456e6,#6d8dff);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand h1{font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.brand .sub{font-size:12px;color:var(--muted)}
+.hname{display:flex;align-items:center;gap:8px}
+.hname label{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.hname input{width:170px}
+.hprogress{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pbar{width:150px;height:8px;border-radius:99px;background:#e8edf5;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2456e6,#3fae7a);border-radius:99px;transition:width .3s}
+.hprogress .nums{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.hprogress .nums b{color:var(--ink)}
+
+/* ---------- разметка ---------- */
+.layout{max-width:1180px;margin:0 auto;padding:22px 20px 90px;display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.panel{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel .ptop{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.panel .ptop input{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 4px}
+.chip{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:600}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on b{color:#fff}
+.tlist{max-height:calc(100vh - 260px);overflow:auto;padding:8px}
+.titem{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:none;margin-bottom:2px}
+.titem:hover{background:#f2f6fc}
+.titem.on{background:var(--blue-soft);border-color:#c9d7ff}
+.titem .tno{font-size:11px;color:var(--muted);font-family:var(--mono);width:22px;flex-shrink:0;padding-top:2px}
+.titem .tt{flex:1;min-width:0}
+.titem .tt .nm{font-size:13.5px;line-height:1.35;display:block}
+.titem .tt .nen{font-size:11px;color:#8a94a6;display:block;line-height:1.3;margin-top:1px}
+.titem .tt .pg{font-size:11px;color:var(--muted)}
+.titem .st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+.st.none{background:#eef1f6;color:#8a94a6}
+.st.err{background:var(--amber-soft);color:var(--amber)}
+.st.ok{background:var(--green-soft);color:var(--green)}
+
+/* ---------- текст ---------- */
+.main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px 22px;min-width:0}
+.thead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.thead h2{font-size:21px;line-height:1.3;letter-spacing:-.01em;flex:1;min-width:240px}
+.thead .hen{display:block;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+.tmeta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.tmeta .pill{font-size:12px;color:var(--muted);background:#f2f5fa;border:1px solid var(--line);padding:4px 11px;border-radius:99px}
+.tmeta .pill b{color:var(--ink)}
+.tasknote{font-size:13px;color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 20px}
+.textbody{font-size:16.5px;line-height:2.05;text-align:justify;hyphens:auto}
+.textbody .gap{display:inline-block;position:relative;vertical-align:baseline;white-space:nowrap}
+.textbody input.blank{
+  font-family:var(--mono);font-size:15px;text-align:center;
+  border:none;border-bottom:2px solid #9db1d9;background:#f4f7fd;border-radius:8px 8px 2px 2px;
+  padding:2px 8px;margin:0 3px;min-width:90px;color:var(--ink);
+}
+.textbody input.blank:focus{background:#eaf0ff;border-bottom-color:var(--blue)}
+.textbody input.blank.ok{background:var(--green-soft);border-bottom-color:var(--green);color:#0b7a57}
+.textbody input.blank.bad{background:var(--red-soft);border-bottom-color:var(--red);color:#b91c1c}
+.gaplabel{font-family:var(--mono);font-size:14.5px;font-weight:600;color:#3d4a5c;letter-spacing:.02em}
+.gapnote{
+  display:none;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);
+  font-size:11px;line-height:1.5;color:var(--green);font-family:var(--mono);
+  white-space:nowrap;background:#fff;border:1px solid #d7efe4;
+  padding:1px 7px;border-radius:7px;box-shadow:0 2px 8px rgba(16,42,67,.1);z-index:6;
+}
+.gapnote.show{display:block}
+.textbody .gap.hasnote{padding-bottom:23px}
+.gapnote .typed{color:var(--red);text-decoration:line-through}
+
+/* ---------- действия и результат ---------- */
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 8px}
+.actions .spacer{flex:1}
+.result{margin-top:16px;border-radius:14px;padding:16px 18px;display:none}
+.result.show{display:block}
+.result.good{background:var(--green-soft);border:1px solid #bfe8d6}
+.result.mid{background:var(--amber-soft);border:1px solid #f3ddba}
+.result.low{background:var(--red-soft);border:1px solid #f5c6c6}
+.result .score{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.result .score small{font-size:13px;font-weight:400;color:var(--muted)}
+.result .tip{font-size:13px;color:var(--muted);margin-top:3px}
+.review{margin-top:12px;border-top:1px solid rgba(0,0,0,.07);padding-top:12px;display:none}
+.review.show{display:block}
+.review h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.review li{list-style:none;font-family:var(--mono);font-size:13px;padding:4px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.review li .rn{color:var(--muted);width:34px;flex-shrink:0}
+.review li .ok{color:var(--green);font-weight:600}
+.review li .bad{color:var(--red);text-decoration:line-through;font-weight:600}
+.review li .fix{color:var(--green);font-weight:600}
+
+/* ---------- история ---------- */
+.history{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.history h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:10px}
+.history table{width:100%;border-collapse:collapse;font-size:13px}
+.history th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;padding:6px 10px;border-bottom:1px solid var(--line)}
+.history td{padding:7px 10px;border-bottom:1px solid #f0f3f8;vertical-align:top}
+.history td.mono{font-family:var(--mono);font-size:12px}
+.history .empty{color:var(--muted);font-size:13px;padding:8px 10px}
+
+/* ---------- модалка отчёта ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:24px 26px}
+.modal h3{font-size:18px;margin-bottom:4px}
+.modal .msub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.modal textarea{width:100%;height:220px;font:12.5px/1.6 var(--mono);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;color:var(--ink)}
+.modal .mrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- нижняя панель ---------- */
+.navwrap{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.navin{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;align-items:center}
+.navin .cur{flex:1;font-size:13px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navin .cur b{color:var(--ink)}
+footer{max-width:1180px;margin:0 auto;padding:26px 20px 110px;color:var(--muted);font-size:12px;line-height:1.7}
+footer b{color:var(--ink)}
+kbd{font-family:var(--mono);font-size:11px;background:#eef1f6;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static}
+  .tlist{max-height:320px}
+  .hprogress{width:100%;margin-left:0}
+  .main{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" fill="#fff" opacity=".9"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13V4Z" fill="#fff" opacity=".55"/></svg>
+      </div>
+      <div>
+        <h1>Задания ФИПИ · тексты с пропусками</h1>
+        <div class="sub">Открытый банк заданий · слова с пропусками 29–34</div>
+      </div>
+    </div>
+    <div class="hname">
+      <label for="studentName">Ученик:</label>
+      <input type="text" id="studentName" placeholder="имя и класс" autocomplete="off">
+    </div>
+    <div class="hprogress">
+      <div class="pbar"><i id="pbarFill"></i></div>
+      <div class="nums" id="hnums"></div>
+      <button id="btnReport" title="Сводка для учителя">📄 Отчёт</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="panel">
+    <div class="ptop">
+      <input type="text" id="search" placeholder="Поиск по названию…">
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">Все <b>73</b></button>
+      <button class="chip" data-f="none">Не начато <b>73</b></button>
+      <button class="chip" data-f="err">С ошибками <b>0</b></button>
+      <button class="chip" data-f="ok">Освоено <b>0</b></button>
+    </div>
+    <div class="tlist" id="tlist"></div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div class="navwrap">
+  <div class="navin">
+    <button id="btnPrev">← Предыдущий</button>
+    <div class="cur" id="navCur"></div>
+    <button id="btnNext">Следующий →</button>
+    <button id="btnReport2" class="primary">Сводка и отчёт</button>
+  </div>
+</div>
+
+<footer>
+  <b>Как работать.</b> Впишите слова в пропуски прямо в тексте (задания 29–34). <kbd>Enter</kbd> — перейти к следующему пропуску,
+  <kbd>Ctrl</kbd>+<kbd>Enter</kbd> — проверить текст. Кнопка «Проверить» показывает только оценку;
+  «Показать ответы» открывает разбор с правильными ответами; «Ещё раз» очищает поля.
+  Прогресс и история попыток сохраняются в этом браузере автоматически.<br>
+  <b>Источник:</b> Открытый банк заданий ФИПИ (документ «Все задания», версия от 18 декабря 2027) · 73 текста · 438 заданий.
+</footer>
+
+<div class="overlay" id="reportOverlay">
+  <div class="modal">
+    <h3>Сводка для учителя</h3>
+    <div class="msub">Скопируйте текст в мессенджер или скачайте подробный отчёт в виде файла.</div>
+    <textarea id="reportText" readonly></textarea>
+    <div class="mrow">
+      <button class="primary" id="btnCopy">📋 Копировать сводку</button>
+      <button id="btnDownload">⬇️ Скачать .txt</button>
+      <button id="btnCloseReport">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const DATA = [{"idx":1,"title":"Скачки «Гранд Нэшнл»","title_en":"The Grand National Race","p1":1,"p2":3,"chunks":[{"pre":"The Grand National is a horse race which is held every year in Liverpool. This","post":"involves a four-mile race, during which the horses have to go over 30 fences.","label":"COMPETE","answer":"competition","no":29},{"pre":"The most","post":"horse in the Grand National was called ‘Red Rum’.","label":"FAME","answer":"famous","no":30},{"pre":"He was the","post":"of the race three times during the 1970s.","label":"WIN","answer":"winner","no":31},{"pre":"The race is not only a sporting event but a","post":"social event too.","label":"FASHION","answer":"fashionable","no":32},{"pre":"Men and women wear beautiful clothes, and the tickets to the race are very","post":".","label":"EXPENSE","answer":"expensive","no":33},{"pre":"The Grand National is broadcast all over the world and around 500 to 600 million people watch it. However, though there are lots of horse racing fans, many people think it’s","post":"and cruel to make the animals race and jump for people’s entertainment.","label":"FAIR","answer":"unfair","no":34}]},{"idx":2,"title":"Пираньи","title_en":"Piranhas","p1":3,"p2":5,"chunks":[{"pre":"Piranhas are South American fish. There are lots of scary stories about them. Most people think that piranhas are very","post":"creatures.","label":"DANGER","answer":"dangerous","no":29},{"pre":"However, a","post":"from St Andrews University, Anne Magurran, has recently announced that to call piranhas cruel killers is not fair.","label":"SCIENCE","answer":"scientist","no":30},{"pre":"They","post":"eat fish, plants and insects.","label":"USUAL","answer":"usually","no":31},{"pre":"According to Professor Anne Magurran, piranhas attack people and animals only when they want to defend themselves. However, most travellers strongly","post":"with this point of view.","label":"AGREE","answer":"disagree","no":32},{"pre":"They recommend keeping away from the water where piranhas live. When the fish attack in groups, it is practically","post":"to survive.","label":"POSSIBLE","answer":"impossible","no":33},{"pre":"Whatever your opinion of piranhas, this is a","post":"piece of advice one should follow.","label":"USE","answer":"useful","no":34}]},{"idx":3,"title":"Лондон для шопинга","title_en":"London for Shopping","p1":6,"p2":8,"chunks":[{"pre":"London is famous for its history and its sights. It is also a","post":"place for shopaholics. There are lots of different places to go.","label":"WONDER","answer":"wonderful","no":29},{"pre":"For example, you can go to Oxford Street. Sometimes it gets too crowded and","post":", especially during the sales.","label":"NOISE","answer":"noisy","no":30},{"pre":"If you don’t like it, go to Covent Garden. There you can have a","post":"cup of tea or a cappuccino in a quiet coffee house.","label":"LOVE","answer":"lovely","no":31},{"pre":"You can also watch a street","post":"there.","label":"PERFORM","answer":"performance","no":32},{"pre":"Portobello Road is the right place to go if you want to buy unique and","post":"things.","label":"USUAL","answer":"unusual","no":33},{"pre":"Shopping in London is always an","post":"experience and it’s worth trying.","label":"EXCITE","answer":"exciting","no":34}]},{"idx":4,"title":"Самые стрессовые профессии","title_en":"The Most Stressful Jobs","p1":8,"p2":10,"chunks":[{"pre":"What do you think is the most stressful and","post":"job in Britain?","label":"DANGER","answer":"dangerous","no":29},{"pre":"Is it a police officer, a detective or a news","post":"? Well, statistics say it is a London taxi driver.","label":"REPORT","answer":"reporter","no":30},{"pre":"It is a","post":"hard job as traffic is getting worse.","label":"REAL","answer":"really","no":31},{"pre":"If we sit in a traffic jam for a few minutes, we start feeling","post":"and irritated. But imagine you had to do that every day as your job!","label":"NERVE","answer":"nervous","no":32},{"pre":"And you have to remain","post":"and attentive in spite of everything.","label":"CARE","answer":"careful","no":33},{"pre":"London taxi drivers have to have a good memory to be able to take a","post":"from A to B without looking at the map or asking for directions.","label":"TRAVEL","answer":"traveller","no":34}]},{"idx":5,"title":"Дружба","title_en":"Friendship","p1":11,"p2":13,"chunks":[{"pre":"Can people live without friends? Most of us would say “no”. Friends make our lives enjoyable and","post":".","label":"INTEREST","answer":"interesting","no":29},{"pre":"Friendship is something you can’t buy. It is a","post":"and valuable gift.","label":"WONDER","answer":"wonderful","no":30},{"pre":"It is","post":"to live without people who care for you and who are always ready to help.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"However, to find a true friend is not easy. Friendship requires honesty, trust and","post":".","label":"KIND","answer":"kindness","no":32},{"pre":"Being a friend means not only having fun together but helping each other in a difficult","post":".","label":"SITUATE","answer":"situation","no":33},{"pre":"A true friend not only praises you but tells you when you are not right too. If you have already found such a person, you’re","post":".","label":"LUCK","answer":"lucky","no":34}]},{"idx":6,"title":"Оливия и камера (поездка в Вашингтон)","title_en":"Olivia and Her Camera (A Trip to Washington)","p1":14,"p2":16,"chunks":[{"pre":"Olivia got a camera for her birthday. Her family was going on a trip to Washington D.C. and Olivia wanted to take pictures of the","post":"places she would see.","label":"WONDER","answer":"wonderful","no":29},{"pre":"The first place where they stopped on the way to the city was a sandy beach. Olivia took pictures of the ocean and the","post":"seagulls.","label":"NOISE","answer":"noisy","no":30},{"pre":"The birds seemed to enjoy being photographed, but it was","post":"to go too close to them. Olivia had to take pictures from a distance.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"Next, the family moved on to the centre of Washington D.C. Olivia’s heart was beating with","post":".","label":"EXCITE","answer":"excitement","no":32},{"pre":"She got great shots of the White House, the Capitol and some other","post":"buildings.","label":"FAME","answer":"famous","no":33},{"pre":"","post":", it was time to head home. Olivia thought about how her friends would be surprised to see her pictures.","label":"FINAL","answer":"finally","no":34}]},{"idx":7,"title":"Сочинения и учёба в школе","title_en":"Writing Essays at School","p1":16,"p2":18,"chunks":[{"pre":"At school, writing essays was a real problem for me, and my grades were always low.","post":"enough, I didn’t like writing and tried to avoid writing lessons at all costs.","label":"NATURAL","answer":"naturally","no":29},{"pre":"I thought I didn’t have enough","post":"for any kind of writing.","label":"IMAGINE","answer":"imagination","no":30},{"pre":"I only understood what my problem was after school. In a scientific journal I saw an article about children’s","post":"problems.","label":"WRITE","answer":"writing","no":31},{"pre":"The author claimed that anyone could become a good writer if they learned some rules. I read and reread the article several times. Then I tried to use the","post":"in practice.","label":"INFORM","answer":"information","no":32},{"pre":"I have never become a professional journalist but from time to time I publish some pieces of my","post":"articles on my blog.","label":"CREATE","answer":"creative","no":33},{"pre":"My friends find these essays and stories very","post":".","label":"ENJOY","answer":"enjoyable","no":34}]},{"idx":8,"title":"Мэри и новые увлечения","title_en":"Mary and Her New Hobbies","p1":19,"p2":21,"chunks":[{"pre":"My friend, Mary, is an extraordinary girl. She has always tried new things – new sports and new hobbies. She says life should be","post":"and it should change all the time.","label":"INTEREST","answer":"interesting","no":29},{"pre":"Now she has a new idea – she wants to be a firefighter. You may say that it is not a job for girls, but Mary will","post":"with this.","label":"AGREE","answer":"disagree","no":30},{"pre":"In her opinion, putting out fires is a","post":"job but women are able to do it too.","label":"DANGER","answer":"dangerous","no":31},{"pre":"She has enrolled in a special training school where they learn skills and study firefighting","post":".","label":"EQUIP","answer":"equipment","no":32},{"pre":"The teenagers also learn how to work as a team, which is a very","post":"skill wherever you work.","label":"USE","answer":"useful","no":33},{"pre":"And Mary is sure her team will be effective in any","post":".","label":"SITUATE","answer":"situation","no":34}]},{"idx":9,"title":"Бизнес в интернете","title_en":"Online Business","p1":22,"p2":23,"chunks":[{"pre":"Lots of companies do business online. They sell goods and services, or provide","post":"to the general public.","label":"INFORM","answer":"information","no":29},{"pre":"Doing business online is less","post":"and more convenient than running a traditional business, with offices and lots of employees.","label":"EXPENSE","answer":"expensive","no":30},{"pre":"Surprisingly enough, there are lots of very young people among online businessmen. In spite of their age, they are quite","post":"and professional.","label":"SUCCESS","answer":"successful","no":31},{"pre":"For example, Ben Collins started his own online company when he was","post":"young. He was only 17.","label":"REAL","answer":"really","no":32},{"pre":"He says, “My business is","post":"– we work with people from different countries.","label":"NATIONAL","answer":"international","no":33},{"pre":"In a real office, some people would","post":"that someone of my age could be a boss, but when I work online, nobody cares how old I am.”","label":"AGREE","answer":"disagree","no":34}]},{"idx":10,"title":"Мой друг Марк","title_en":"My Friend Mark","p1":24,"p2":26,"chunks":[{"pre":"Mark is an old friend of mine. I’m very proud of our friendship because Mark is a very","post":"person.","label":"INTEREST","answer":"interesting","no":29},{"pre":"He is very talented and","post":".","label":"CREATE","answer":"creative","no":30},{"pre":"He can play the piano and the violin and the guitar but he is not a","post":"musician.","label":"PROFESSION","answer":"professional","no":31},{"pre":"He plays only for his family and friends. We have encouraged Mark to try singing too, but he refuses and says he has an","post":"voice.","label":"PLEASANT","answer":"unpleasant","no":32},{"pre":"That is certainly not true – he has a nice voice, though he cannot sing very","post":".","label":"LOUD","answer":"loudly","no":33},{"pre":"Now we are arranging a school band and I want to ask Mark to join it. I think if he starts performing in public, he’ll become a more confident and more","post":"person.","label":"SUCCESS","answer":"successful","no":34}]},{"idx":11,"title":"«Рататуй»","title_en":"Ratatouille","p1":27,"p2":29,"chunks":[{"pre":"Ratatouille is an American cartoon. The name of the cartoon comes from a","post":"French dish made of vegetables.","label":"TRADITION","answer":"traditional","no":29},{"pre":"The main character is a rat Remy, who is interested in cooking and dreams of becoming a","post":"chef.","label":"SUCCESS","answer":"successful","no":30},{"pre":"Remy is separated from his family at the","post":"of the movie.","label":"BEGIN","answer":"beginning","no":31},{"pre":"So he finds himself in Paris, France. There his unusual","post":"with a poor boy begins. They both don’t care that most people hate rats and try to get rid of them.","label":"FRIEND","answer":"friendship","no":32},{"pre":"Remy wants to help the boy. He tries to teach him how to cook","post":"dishes.","label":"TASTE","answer":"tasty","no":33},{"pre":"The story ends","post":"and the friends start a new restaurant.","label":"HAPPY","answer":"happily","no":34}]},{"idx":12,"title":"Фобии","title_en":"Phobias","p1":29,"p2":31,"chunks":[{"pre":"People are afraid of lots of","post":"things. There are many different kinds of fears called phobias.","label":"USUAL","answer":"unusual","no":29},{"pre":"They affect at least a quarter of the","post":".","label":"POPULATE","answer":"population","no":30},{"pre":"The","post":"treatment for people with strong phobias is some kind of therapy. In most cases it doesn’t work but doctors still believe that phobias can be cured.","label":"TRADITION","answer":"traditional","no":31},{"pre":"","post":"they have discovered a drug which can help people to overcome their phobias.","label":"RECENT","answer":"recently","no":32},{"pre":"It doesn’t work for everybody but when it does, it is very","post":".","label":"EFFECT","answer":"effective","no":33},{"pre":"People who take the pill feel much better – most of their fears","post":".","label":"APPEAR","answer":"disappear","no":34}]},{"idx":13,"title":"Доктор Михаэль Вернер (голодание)","title_en":"Dr Michael Werner (Fasting)","p1":32,"p2":34,"chunks":[{"pre":"Dr Michael Werner says that he has eaten nothing for four years. The German","post":"explains that he gets all his energy from sunlight.","label":"SCIENCE","answer":"scientist","no":29},{"pre":"He says he prefers only","post":"water and different fruit juices.","label":"DRINK","answer":"drinking","no":30},{"pre":"Dr Werner has written an","post":"book about his experiences.","label":"EXCITE","answer":"exciting","no":31},{"pre":"In it he mentions that when he started the experiment he even put on weight. He says, “I can’t really give an","post":"of what’s happening to me; perhaps I just believe in my theory.”","label":"EXPLAIN","answer":"explanation","no":32},{"pre":"Dr Werner’s colleagues say that only plants can produce energy from the sun, and they cannot explain how he is able to stay","post":".","label":"HEALTH","answer":"healthy","no":33},{"pre":"“This case,","post":", needs a lot more research before we will be able to explain it,” they say.","label":"PROBABLE","answer":"probably","no":34}]},{"idx":14,"title":"Surfers Against Sewage","title_en":"Surfers Against Sewage","p1":34,"p2":36,"chunks":[{"pre":"‘Surfers Against Sewage’ (SAS) was founded in 1990 by water sports enthusiasts in the UK. They are an environmental","post":"that tries to protect the UK’s oceans and beaches.","label":"ORGANIZE","answer":"organization","no":29},{"pre":"They say that it may be really","post":"to swim in the seas, and even sunbathe on the beaches because of the pollution.","label":"RISK","answer":"risky","no":30},{"pre":"When SAS appeared, it informed people about the problem in quite an","post":"way.","label":"USUAL","answer":"unusual","no":31},{"pre":"They went to public events with their surfboards and handed out leaflets. They","post":"attracted the attention of the media and people of Britain.","label":"QUICK","answer":"quickly","no":32},{"pre":"They even managed to put pressure on the","post":"to forbid dumping waste in the sea, rivers and lakes.","label":"GOVERN","answer":"government","no":33},{"pre":"The campaign was indeed","post":". Officials agreed to spend 8.5 billion pounds on cleaning up Britain’s seas and rivers.","label":"SUCCESS","answer":"successful","no":34}]},{"idx":15,"title":"Изучение языков как хобби","title_en":"Learning Languages as a Hobby","p1":37,"p2":39,"chunks":[{"pre":"Learning languages is becoming a popular hobby with people of all ages. It’s not only interesting but very","post":", too.","label":"USE","answer":"useful","no":29},{"pre":"Foreign languages improve memory and develop","post":".","label":"IMAGINE","answer":"imagination","no":30},{"pre":"People who are able to speak two or more languages","post":"are usually more successful than their monolingual colleagues.","label":"FLUENT","answer":"fluently","no":31},{"pre":"They are better in making business and","post":"contacts.","label":"PERSON","answer":"personal","no":32},{"pre":"They are more","post":"and they are better at solving conflicts as they are able to accept new ideas and different points of view.","label":"CREATE","answer":"creative","no":33},{"pre":"Foreign languages make life more","post":"and colourful.","label":"INTEREST","answer":"interesting","no":34}]},{"idx":16,"title":"Знаменитый ресторан под Парижем (1865)","title_en":"A Famous Restaurant near Paris (1865)","p1":40,"p2":41,"chunks":[{"pre":"It all started in 1865. A group of Frenchmen were having dinner in one of the most","post":"restaurants near Paris.","label":"FASHION","answer":"fashionable","no":29},{"pre":"They talked about the democratic changes in the USA and wanted to support the American people. After a short","post":"they agreed on an original idea.","label":"DISCUSS","answer":"discussion","no":30},{"pre":"The idea was suggested by Frédéric-Auguste Bartholdi, a sculptor and","post":". He said they could make a statue of a woman holding the torch of freedom.","label":"DESIGN","answer":"designer","no":31},{"pre":"It was an ambitious project and it was","post":"to complete it quickly.","label":"POSSIBLE","answer":"impossible","no":32},{"pre":"It actually took 21 years for this idea to become a reality. The French people raised money to build the statue, and,","post":", in 1886 it was ready.","label":"FINAL","answer":"finally","no":33},{"pre":"On July 4, 1886 the United States received their","post":"gift – the Statue of Liberty!","label":"AMAZE","answer":"amazing","no":34}]},{"idx":17,"title":"Важность иностранных языков","title_en":"The Importance of Foreign Languages","p1":42,"p2":44,"chunks":[{"pre":"It’s obvious that language skills are essential for everyone today. Foreign languages are very","post":"not only for travelling, but also for studying and building a career.","label":"USE","answer":"useful","no":29},{"pre":"There are lots of","post":"ways to learn a new language.","label":"EFFECT","answer":"effective","no":30},{"pre":"However, everyone agrees that learning languages is","post":"without dictionaries.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"The main job of any dictionary is to explain what words mean. This can be done via","post":"or the unknown word can be explained in other words.","label":"TRANSLATE","answer":"translation","no":32},{"pre":"It’s also good if the dictionary contains some examples of how the word is used – it helps to understand the","post":"much better.","label":"MEAN","answer":"meaning","no":33},{"pre":"If you are a busy","post":", you probably prefer online dictionaries to paper ones. Online dictionaries are very convenient to use if you have Internet access.","label":"LEARN","answer":"learner","no":34}]},{"idx":18,"title":"Коалы","title_en":"Koalas","p1":45,"p2":47,"chunks":[{"pre":"Koalas are cute animals.","post":", it causes them lots of problems.","label":"FORTUNATELY","answer":"unfortunately","no":29},{"pre":"There are people who want to keep the cute exotic animal as a pet which may put the koala in a really","post":"situation.","label":"DANGER","answer":"dangerous","no":30},{"pre":"The problem is that the koala’s diet is very specific. To stay","post":"they should only eat eucalyptus leaves.","label":"HEALTH","answer":"healthy","no":31},{"pre":"The leaves need to be young and fresh, which means a person who keeps a koala should also have a lot of eucalyptus trees. Andrew Page, a","post":"who has been studying koalas for years, says that it’s a bad idea to keep this animal as a pet.","label":"SCIENCE","answer":"scientist","no":32},{"pre":"According to him, people who try to do it usually have very little","post":"about koalas’ lifestyle.","label":"INFORM","answer":"information","no":33},{"pre":"And their ignorance can often cost the","post":"animal its life.","label":"BEAUTY","answer":"beautiful","no":34}]},{"idx":19,"title":"Велосипед — эко-транспорт","title_en":"The Bicycle — Eco-Friendly Transport","p1":47,"p2":49,"chunks":[{"pre":"What is the most eco-friendly transport? I believe it’s the bicycle. There are a lot of bicycles on the streets of our town and that is probably why it looks so green and","post":".","label":"BEAUTY","answer":"beautiful","no":29},{"pre":"There are cycle lanes all over the town so using your bike to get to school or to the office is safe and convenient.","post":", some people still prefer driving cars even for short distances.","label":"FORTUNATELY","answer":"unfortunately","no":30},{"pre":"They make the environment less","post":".","label":"HEALTH","answer":"healthy","no":31},{"pre":"As for me, I enjoy riding my bike very much and all my friends say that I’m a good","post":".","label":"RIDE","answer":"rider","no":32},{"pre":"Next month I’m going to take part in a regional cycling","post":"and I hope to win it.","label":"COMPETE","answer":"competition","no":33},{"pre":"I don’t think I will stop riding my bicycle till I’m","post":"old.","label":"REAL","answer":"really","no":34}]},{"idx":20,"title":"Хэллоуин","title_en":"Halloween","p1":50,"p2":52,"chunks":[{"pre":"The festival of Halloween has its roots in Celtic traditions. Over 2,000 years ago the Celts in Britain had a special holiday in late October to mark the","post":"of winter.","label":"BEGIN","answer":"beginning","no":29},{"pre":"Another autumn","post":"was connected with the passing of the dead. These two events later became Halloween.","label":"CELEBRATE","answer":"celebration","no":30},{"pre":"On Halloween children often dress up as ghosts, witches and monsters and go around people’s houses, asking for sweets. In most cases the ghosts and witches are not frightening at all, they are even","post":"!","label":"FUN","answer":"funny","no":31},{"pre":"But remember that if the children don’t get the sweets, they may play some","post":"joke, for example splash some water on you.","label":"PLEASANT","answer":"unpleasant","no":32},{"pre":"Pumpkins","post":"symbolize Halloween.","label":"TRADITIONAL","answer":"traditionally","no":33},{"pre":"People","post":"make lanterns from them.","label":"USUAL","answer":"usually","no":34}]},{"idx":21,"title":"Поездка в Ливерпуль","title_en":"A Trip to Liverpool","p1":52,"p2":54,"chunks":[{"pre":"I arrived in Liverpool in the afternoon. It was a","post":"day but the weather couldn’t spoil my excellent mood – I was in Liverpool!","label":"RAIN","answer":"rainy","no":29},{"pre":"Many people associate this city with the","post":"musical band, the Beatles.","label":"FAME","answer":"famous","no":30},{"pre":"It’s true, the Beatles are everywhere, but today it’s also","post":"to imagine Liverpool without its other great passion: football!","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"The city is home to two teams: Liverpool and Everton. Everton is older and was more","post":"in the past, but since the 1990s it has been Liverpool’s time to shine.","label":"SUCCESS","answer":"successful","no":32},{"pre":"I’ve been Liverpool’s","post":"since I was a small boy. The team is based at the Anfield Stadium.","label":"SUPPORT","answer":"supporter","no":33},{"pre":"I had watched a lot of games there. It was very","post":"and it was one of the most important memories of my childhood.","label":"EXCITE","answer":"exciting","no":34}]},{"idx":22,"title":"Футбол (семья Келли)","title_en":"Football (The Kelly Family)","p1":55,"p2":57,"chunks":[{"pre":"Kelly’s family loved to watch football together. Sometimes they watched college games, but normally they watched","post":"teams play. This evening was special.","label":"PROFESSION","answer":"professional","no":29},{"pre":"Two teams were playing in the final match of the","post":".","label":"CHAMPION","answer":"championship","no":30},{"pre":"Kelly’s favourite team had actually got to the final this year, which","post":"happened.","label":"RARE","answer":"rarely","no":31},{"pre":"“They’re going to win for sure! It will be","post":"if they lose!” Kelly thought.","label":"FAIR","answer":"unfair","no":32},{"pre":"Watching the football game needed the presence of the whole family and lots of tasty food. So Kelly's mum had made barbecue meatballs. Uncle Jolyon had brought a","post":"cheese sauce and chips. Aunt Katie brought some cakes.","label":"SPICE","answer":"spicy","no":33},{"pre":"When the game started, everyone cheered. It seemed to Kelly that every","post":"of her team was doing their best to win-win-win! And they did!","label":"PLAY","answer":"player","no":34}]},{"idx":23,"title":"Погода и климат","title_en":"Weather and Climate","p1":58,"p2":59,"chunks":[{"pre":"It’s not at all surprising that weather is a favourite topic for many people around the world. It affects where we choose to live, what we wear, our moods, and perhaps even our","post":"character.","label":"NATION","answer":"national","no":29},{"pre":"A","post":"day can blow away the deepest depression.","label":"SUN","answer":"sunny","no":30},{"pre":"And a gloomy rainy day can make you feel lonely and","post":".","label":"HAPPY","answer":"unhappy","no":31},{"pre":"‘I’m feeling a bit under the weather’ is a common complaint in Britain,","post":"on Monday mornings.","label":"ESPECIAL","answer":"especially","no":32},{"pre":"The weather can really be","post":"for moods and scientists have proved this fact.","label":"RESPONSE","answer":"responsible","no":33},{"pre":"There is a","post":"between our mood and the weather we are having. But remember that good weather will have good effects on your mood only if you spend more than 30 minutes outdoors a day.","label":"CONNECT","answer":"connection","no":34}]},{"idx":24,"title":"Пастуший пирог","title_en":"Shepherd's Pie","p1":60,"p2":62,"chunks":[{"pre":"Shepherd’s pie started as an old English recipe. The pie gained","post":"in the Middle Ages.","label":"POPULAR","answer":"popularity","no":29},{"pre":"During the reign of Elizabeth I, mince meat pie became a must- have food, probably, because it was easy to cook,","post":"and tasty.","label":"HEALTH","answer":"healthy","no":30},{"pre":"Until the 16th century potatoes were","post":"known as pig food.","label":"MAIN","answer":"mainly","no":31},{"pre":"But later they were accepted as a basic food in Europe. The Shepherd’s pie recipe changed to include potatoes as an ingredient. And the fame of this","post":"dish doubled.","label":"TASTE","answer":"tasty","no":32},{"pre":"Now Shepherd’s pie is considered to be a","post":"British food but similar recipes can be found in other countries, although they may have different names.","label":"TRADITION","answer":"traditional","no":33},{"pre":"In Canada, for example, a","post":"in a restaurant would present it to tourists as Chinese pie.","label":"WAIT","answer":"waiter","no":34}]},{"idx":25,"title":"Йога","title_en":"Yoga","p1":63,"p2":65,"chunks":[{"pre":"Yoga is a very popular activity and lots of people practise it nowadays. There is an opinion, however, that to be","post":"in this activity you should start yoga in early childhood.","label":"SUCCESS","answer":"successful","no":29},{"pre":"This is not true! You can start yoga at any time in your life. What you really need is enthusiasm and a good","post":"– yogis often call them a guru.","label":"TRAIN","answer":"trainer","no":30},{"pre":"Yoga is not a","post":".","label":"COMPETE","answer":"competition","no":31},{"pre":"You can choose any pace that is","post":"for you.","label":"COMFORT","answer":"comfortable","no":32},{"pre":"The aim is not to win but to make your body flexible and strong. It’s definitely","post":"to improve your body in a few days.","label":"POSSIBLE","answer":"impossible","no":33},{"pre":"It may take lots of time but it’s worth the time and effort. Yoga is an","post":"way to relax your mind. So it’s useful not only for your body.","label":"EFFECT","answer":"effective","no":34}]},{"idx":26,"title":"Андорра","title_en":"Andorra","p1":66,"p2":68,"chunks":[{"pre":"In Andorra people live longer than in any other European country. It seems they have discovered the secret of a long and","post":"life.","label":"AMAZE","answer":"amazing","no":29},{"pre":"People in Andorra stay active and","post":"at old age.","label":"HEALTH","answer":"healthy","no":30},{"pre":"They attend gyms and public","post":"pools for free.","label":"SWIM","answer":"swimming","no":31},{"pre":"Exercise is one reason, the others are clean air and a diet based on vegetables and olive oil. People of all ages in Andorra are cheerful and","post":".","label":"FRIEND","answer":"friendly","no":32},{"pre":"They think that life is","post":"and they do their best to enjoy it.","label":"WONDER","answer":"wonderful","no":33},{"pre":"Andorra is the most","post":"country in Europe – they haven’t had a war for 700 years.","label":"PEACE","answer":"peaceful","no":34}]},{"idx":27,"title":"Поп-музыка","title_en":"Pop Music","p1":68,"p2":70,"chunks":[{"pre":"They say that pop music is created by and for young people. It often happens this way. A young","post":"makes one or two good records at the start of their career.","label":"SING","answer":"singer","no":29},{"pre":"Every year, lots of new stars become","post":"but for a short time.","label":"FAME","answer":"famous","no":30},{"pre":"And just a year or two later they either","post":"or make less interesting records. It is difficult to find musicians who could make great records for a long time.","label":"APPEAR","answer":"disappear","no":31},{"pre":"Lots of popular groups from the 1970s, for example, are still better known for the songs they made in their","post":"past than for their more recent recordings.","label":"SUCCESS","answer":"successful","no":32},{"pre":"Some performers leave the stage but don’t lose their","post":".","label":"POPULAR","answer":"popularity","no":33},{"pre":"They continue to appear","post":"on TV as presenters, or in chat and reality shows.","label":"REGULAR","answer":"regularly","no":34}]},{"idx":28,"title":"Сент-Дэвидс (Уэльс)","title_en":"St Davids (Wales)","p1":71,"p2":73,"chunks":[{"pre":"The city of St Davids is situated on the south-west coast of Wales. If you’re looking for an","post":"place to go, this is your destination.","label":"USUAL","answer":"unusual","no":29},{"pre":"It was granted city status by Queen Elizabeth II but in reality St Davids looks like an","post":"small village.","label":"ATTRACT","answer":"attractive","no":30},{"pre":"It is actually the smallest city in Britain with a","post":"of just over 1,600.","label":"POPULATE","answer":"population","no":31},{"pre":"St Davids has a","post":"medieval cathedral which dates back to the 12th century.","label":"BEAUTY","answer":"beautiful","no":32},{"pre":"Today it is a","post":"place with narrow streets filled with cafés, hotels and art galleries – but only one pub!","label":"CHARM","answer":"charming","no":33},{"pre":"St Davids is famous for its sandy beaches and clear water. Whitesands Bay is a regular","post":"of the prestigious European Blue Flag award.","label":"WIN","answer":"winner","no":34}]},{"idx":29,"title":"Туристы и города","title_en":"Tourists and Cities","p1":74,"p2":76,"chunks":[{"pre":"Many tourists don’t like staying in city hotels. They prefer to avoid","post":"cities completely.","label":"NOISE","answer":"noisy","no":29},{"pre":"They are attracted instead to dramatic views of mountains and","post":"valleys.","label":"PEACE","answer":"peaceful","no":30},{"pre":"If you like this sort of tourism, Mountain View Camp is for you. You’ll have an","post":"vacation there.","label":"FORGETTABLE","answer":"unforgettable","no":31},{"pre":"The Camp has a view over the","post":"Hampson Valley.","label":"IMPRESS","answer":"impressive","no":32},{"pre":"In the camp, tourists can rent either tents or bungalows. All the guests have free access to different facilities such as kitchens, bathrooms and playgrounds for children. The camp is a successful","post":"of both comfort and a green environment.","label":"COMBINE","answer":"combination","no":33},{"pre":"The tourists can also have lunch in one of the many restaurants and try different","post":"cuisines.","label":"NATION","answer":"national","no":34}]},{"idx":30,"title":"Эдинбург","title_en":"Edinburgh","p1":76,"p2":78,"chunks":[{"pre":"Thousands of tourists visit Edinburgh every year. The capital of Scotland is","post":"for its history and architecture.","label":"FAME","answer":"famous","no":29},{"pre":"It’s one of the","post":"centres of the country.","label":"CULTURE","answer":"cultural","no":30},{"pre":"The main","post":"of the city is Edinburgh Castle.","label":"ATTRACT","answer":"attraction","no":31},{"pre":"It was built in the 12th century but it still looks magnificent and very","post":".","label":"IMPRESS","answer":"impressive","no":32},{"pre":"There are many historic monuments in Edinburgh. One of them is an unusual monument to Walter Scott, a well-known","post":".","label":"WRITE","answer":"writer","no":33},{"pre":"The city streets are usually full of noisy tourists with cameras but if you want a quiet holiday, you can have it too – the beautiful and","post":"countryside is just round the corner.","label":"PEACE","answer":"peaceful","no":34}]},{"idx":31,"title":"Художники граффити","title_en":"Graffiti Artists","p1":79,"p2":81,"chunks":[{"pre":"Most graffiti street artists are anonymous. However there are some artists who have become globally","post":". Like the twin brothers from Brazil who call themselves Os Gemeos.","label":"FAME","answer":"famous","no":29},{"pre":"They paint everything from small images to huge,","post":"pictures of people on buildings.","label":"COLOUR","answer":"colourful","no":30},{"pre":"Another celebrity among graffiti artists is Blek le Rat from Paris. He paints pictures of","post":"people.","label":"HOME","answer":"homeless","no":31},{"pre":"In this way he hopes to encourage residents to think","post":"about the problems of these people.","label":"SERIOUS","answer":"seriously","no":32},{"pre":"Another well-known artist is Faith 47 from Cape Town. She paints big bright pictures of people and animals. The works of this","post":"can be found on pavements, empty factory buildings, and abandoned cars.","label":"PAINT","answer":"painter","no":33},{"pre":"It is","post":"to predict how street art will develop in the future but we can be sure that it is here to stay!","label":"POSSIBLE","answer":"impossible","no":34}]},{"idx":32,"title":"Мифы и легенды","title_en":"Myths and Legends","p1":81,"p2":84,"chunks":[{"pre":"Ireland is the country of myths and legends. Even the local people are not sure which of them were based on facts and which are the product of someone’s","post":"imagination.","label":"CREATE","answer":"creative","no":29},{"pre":"Leprechauns are","post":"the most famous characters from Irish mythology. They are depicted as old bearded men.","label":"PROBABLE","answer":"probably","no":30},{"pre":"Their","post":"is to guard the treasure of the fairies.","label":"RESPONSIBLE","answer":"responsibility","no":31},{"pre":"Unfortunately, rainbows always point to the","post":"of the treasure and Leprechauns must rehide it. And there are plenty of rainbows in Ireland!","label":"LOCATE","answer":"location","no":32},{"pre":"Leprechauns are always busy. They are always very","post":"and try to be invisible to people.","label":"CARE","answer":"careful","no":33},{"pre":"But if you manage to catch some","post":"Leprechaun, he must either give you his treasure or grant you three wishes.","label":"LUCKY","answer":"lucky","no":34}]},{"idx":33,"title":"Ночь Гая Фокса (Ночь костров)","title_en":"Guy Fawkes Night (Bonfire Night)","p1":84,"p2":86,"chunks":[{"pre":"The 5th of November is Guy Fawkes Night. This holiday is also known as Bonfire Night as lighting bonfires is an essential part of the","post":".","label":"CELEBRATE","answer":"celebration","no":29},{"pre":"","post":", it’s one of the favourite holidays for children – they simply can’t miss the firework display.","label":"NATURAL","answer":"naturally","no":30},{"pre":"Most parents allow their children to stay outdoors till late at night. It would be","post":"to make them stay at home when the sky is lit up with colours.","label":"FAIR","answer":"unfair","no":31},{"pre":"However, children should never be left on their own – bonfires and fireworks are potentially","post":".","label":"DANGER","answer":"dangerous","no":32},{"pre":"Emergency reports say the number of people needing medical care increases on this night. Some of them are","post":"with fire.","label":"CARE","answer":"careless","no":33},{"pre":"In spite of the excitement, the children may also catch a cold on this November night. Warm jumpers, coats and gloves are more","post":"than ever.","label":"USE","answer":"useful","no":34}]},{"idx":34,"title":"Волонтёр в благотворительном магазине","title_en":"A Volunteer in a Charity Shop","p1":87,"p2":89,"chunks":[{"pre":"Last year, I became a volunteer in a charity shop. It was an","post":"job for me – I had never been involved with charities.","label":"USUAL","answer":"unusual","no":29},{"pre":"Our shop raised money to provide medical care for anyone suffering from any","post":". The job was not easy but I enjoyed it very much.","label":"ILL","answer":"illness","no":30},{"pre":"All my colleagues were very helpful. Their","post":"and support meant a lot to me.","label":"FRIEND","answer":"friendship","no":31},{"pre":"Andrew, my boss and","post":", was a smart and well-organized person.","label":"MANAGE","answer":"manager","no":32},{"pre":"He kept saying that we had no right to be indifferent or","post":"because people’s lives depended on us.","label":"CARE","answer":"careless","no":33},{"pre":"Working in the charity shop, I have met some very interesting people and have learnt a lot of practical skills. Volunteering has equipped me with experience which I’m sure will be","post":"for my future.","label":"USE","answer":"useful","no":34}]},{"idx":35,"title":"Сиемреап (Камбоджа)","title_en":"Siem Reap (Cambodia)","p1":89,"p2":91,"chunks":[{"pre":"Siem Reap is a small town in Cambodia, a country in southeast Asia. It is built around a","post":"cathedral.","label":"FAME","answer":"famous","no":29},{"pre":"The town is charming with some fine examples of French colonial architecture. A legend says that a French","post":"once called the town “a pearl of Cambodia”.","label":"WRITE","answer":"writer","no":30},{"pre":"Nowadays, this town is quite popular with tourists. They often use it as a starting point for their","post":"travellings.","label":"EXCITE","answer":"exciting","no":31},{"pre":"The town is really remarkable. There you will find some","post":"stone monuments and statues, ancient buildings and picturesque ruins.","label":"IMPRESS","answer":"impressive","no":32},{"pre":"Note that it’s","post":"hot there in the summer.","label":"USUAL","answer":"unusually","no":33},{"pre":"Please ensure that you take","post":"walking shoes, light clothing and plenty of water to drink.","label":"COMFORT","answer":"comfortable","no":34}]},{"idx":36,"title":"Шоколад и настроение","title_en":"Chocolate and Mood","p1":92,"p2":94,"chunks":[{"pre":"There are lots of products that help us fight bad moods and depression. If you feel down and","post":", just get a bar of dark chocolate from the fridge.","label":"SLEEP","answer":"sleepy","no":29},{"pre":"Chocolate will improve your mood and you’ll feel","post":"and happy again.","label":"CHEER","answer":"cheerful","no":30},{"pre":"This","post":"is often used in chocolate adverts.","label":"INFORM","answer":"information","no":31},{"pre":"Unfortunately, we can’t use this method too often. The positive effect does not last long. Meanwhile chocolate is not","post":"food.","label":"HARM","answer":"harmful","no":32},{"pre":"It contains fat and sugar which can make you overweight. Some people may also be allergic to chocolate and it can affect their","post":", causing skin problems.","label":"APPEAR","answer":"appearance","no":33},{"pre":"The alternative and","post":"safe method to fight depression is doing sport. It can be recommended to everyone!","label":"ABSOLUTE","answer":"absolutely","no":34}]},{"idx":37,"title":"Дублин","title_en":"Dublin","p1":94,"p2":97,"chunks":[{"pre":"Dublin is the capital city of the Republic of Ireland. It has an","post":"airport.","label":"NATIONAL","answer":"international","no":29},{"pre":"Dublin airport is large with flights from London and","post":"capitals.","label":"EUROPE","answer":"european","no":30},{"pre":"Dublin is a","post":"and cosmopolitan city. If you walk along its central streets, you will find a wide range of different shops, bars and restaurants.","label":"BEAUTY","answer":"beautiful","no":31},{"pre":"If you like sightseeing, you can visit the famous Dublin Castle, one of the most","post":"buildings in the city.","label":"IMPRESS","answer":"impressive","no":32},{"pre":"Dublin is a green city. It is such a pleasure to walk there on a hot","post":"day.","label":"SUN","answer":"sunny","no":33},{"pre":"In the evening you can listen to","post":"Irish music played in the streets and in the pubs.","label":"TRADITION","answer":"traditional","no":34}]},{"idx":38,"title":"Таблетки (лекарства)","title_en":"Pills (Medicines)","p1":97,"p2":99,"chunks":[{"pre":"There are pills for everything. If you can’t sleep you take a pill. If you’re depressed or just","post":", you can also take a pill.","label":"HAPPY","answer":"unhappy","no":29},{"pre":"These days scientists are developing a new pill that you can use for improving your","post":".","label":"FIT","answer":"fitness","no":30},{"pre":"It will have the same effect on people’s bodies as doing sports. The scientific experiments on mice have given","post":"results.","label":"WONDER","answer":"wonderful","no":31},{"pre":"The animals got stronger and healthier without any exercise. However, some doctors think that such pills can be","post":"for health, especially in certain situations.","label":"DANGER","answer":"dangerous","no":32},{"pre":"The problem is that there will be people who may use the pill unwisely. For example, young girls who want to lose weight and get slim may take several pills at once. It will be very","post":"for their health.","label":"HARM","answer":"harmful","no":33},{"pre":"That’s why our government should think a lot before making the","post":"that allows the medicine to be produced.","label":"DECIDE","answer":"decision","no":34}]},{"idx":39,"title":"Бальные танцы","title_en":"Ballroom Dancing","p1":100,"p2":102,"chunks":[{"pre":"Ballroom dancing in the UK is making a comeback. For the past five years its","post":"has grown thanks to the TV show ‘Strictly Come Dancing’.","label":"POPULAR","answer":"popularity","no":29},{"pre":"In the show a professional ballroom","post":"has a celebrity for a partner. They learn different ballroom dances and perform them live on TV.","label":"DANCE","answer":"dancer","no":30},{"pre":"Four judges and the public decide who stays in the","post":"and who leaves.","label":"COMPETE","answer":"competition","no":31},{"pre":"The show demonstrates how glamorous ballroom dancing is. The celebrities wear","post":"dresses and suits","label":"COLOUR","answer":"colourful","no":32},{"pre":"and the show looks very","post":".","label":"IMPRESS","answer":"impressive","no":33},{"pre":"According to the ratings, the","post":"is becoming more and more popular with TV audiences.","label":"PERFORM","answer":"performance","no":34}]},{"idx":40,"title":"Rolling Stones","title_en":"The Rolling Stones","p1":103,"p2":105,"chunks":[{"pre":"In 2005 the rock group The Rolling Stones released their 25th album called ‘A Bigger Bang’. It wasn’t","post":"that many critics chose it as their favourite.","label":"SURPRISE","answer":"surprising","no":29},{"pre":"Now the lead","post":", Mick Jagger, the guitarist Keith Richards and the other musicians are over 80! Just think, they have been on the stage for more than 50 years!","label":"SING","answer":"singer","no":30},{"pre":"And they are not losing their","post":", even nowadays.","label":"POPULAR","answer":"popularity","no":31},{"pre":"However, they are still much more","post":"for the songs they made in the 1960s and 70s.","label":"FAME","answer":"famous","no":32},{"pre":"But, you know what? Young people","post":"listen to the Rolling Stones with their fathers and granddads.","label":"REGULAR","answer":"regularly","no":33},{"pre":"Isn’t that","post":"? In all aspects, theirs has been a remarkable career.","label":"IMPRESS","answer":"impressive","no":34}]},{"idx":41,"title":"Садоводство","title_en":"Gardening","p1":105,"p2":107,"chunks":[{"pre":"I’ve worked in an office for many years. It’s a very","post":"job and recently I’ve taken up a new hobby – gardening.","label":"STRESS","answer":"stressful","no":29},{"pre":"My grandmother was a very good","post":".","label":"GARDEN","answer":"gardener","no":30},{"pre":"She never did gardening as a job but for pleasure and","post":".","label":"ENTERTAIN","answer":"entertainment","no":31},{"pre":"She had the so-called green fingers – the flowers and fruit trees she planted grew very","post":". I wish I were as skillful as she was.","label":"QUICK","answer":"quickly","no":32},{"pre":"It’s a pity my family does not share my interest. My children","post":"working outdoors. They prefer using the computer indoors.","label":"LIKE","answer":"dislike","no":33},{"pre":"I don’t argue with them. Arguing and quarrelling makes me feel","post":"and unhappy but cannot change the situation. I hope one day they will join me in the garden.","label":"NERVE","answer":"nervous","no":34}]},{"idx":42,"title":"Чтение","title_en":"Reading","p1":108,"p2":110,"chunks":[{"pre":"Reading is one of the most popular pastimes and books are one of the main sources of knowledge. Everyone knows this but,","post":", there are many young people who don’t like to read.","label":"FORTUNATELY","answer":"unfortunately","no":29},{"pre":"They say it is not cool but I firmly","post":"with them.","label":"AGREE","answer":"disagree","no":30},{"pre":"Books have the ability to take you to another world, to wake up your","post":"and transport you to places you’ve never been to.","label":"IMAGINE","answer":"imagination","no":31},{"pre":"Books can be different in size and content. Their stories can be","post":", scary, romantic or funny","label":"EXCITE","answer":"exciting","no":32},{"pre":"but above all, books are just","post":".","label":"INTEREST","answer":"interesting","no":33},{"pre":"I’m absolutely sure that books by a good","post":"will always be popular.","label":"WRITE","answer":"writer","no":34}]},{"idx":43,"title":"Аксель","title_en":"Axel","p1":111,"p2":112,"chunks":[{"pre":"Axel is a 9-year-old Bulgarian orphan. He was adopted by a","post":"western family.","label":"WEALTH","answer":"wealthy","no":29},{"pre":"His new father works as a","post":"in Sweden and he is quite rich.","label":"BANK","answer":"banker","no":30},{"pre":"Axel","post":"wrote e-mails to the director of the orphanage, Jane Smitova. He told her that he was saving his Christmas and birthday money to help his friends. Axel said that he wanted the money to be spent on presents for his former playmates.","label":"REGULAR","answer":"regularly","no":31},{"pre":"Later Jane said: “I understood that","post":"meant a lot to a small boy but I would never have imagined that","label":"FRIEND","answer":"friendship","no":32},{"pre":"Axel could be talking about such an","post":"sum of money.","label":"POSSIBLE","answer":"impossible","no":33},{"pre":"It’s so touching and we are going to spend it in a very","post":"way.” The boy saved £6,000.","label":"CARE","answer":"caring","no":34}]},{"idx":44,"title":"Изучение английского","title_en":"Learning English","p1":113,"p2":115,"chunks":[{"pre":"English is recognized as an","post":"language all over the world that’s why millions of people want to learn it. There are lots of different methods and the main problem is how to choose the best one.","label":"NATIONAL","answer":"international","no":29},{"pre":"Some people believe that the most","post":"way is to study English in Britain or in any other English-speaking country.","label":"EFFECT","answer":"effective","no":30},{"pre":"The advantage of going to Britain seems obvious. Everyone around you speaks English. It’s practically","post":"to avoid communication,","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"so you’ll learn English","post":".","label":"QUICK","answer":"quickly","no":32},{"pre":"On the other hand, one can learn English at home. There are lots of possibilities there too: a good","post":", a language school or an on-line course.","label":"TEACH","answer":"teacher","no":33},{"pre":"There are many ways to get a good language","post":"now.","label":"EDUCATE","answer":"education","no":34}]},{"idx":45,"title":"Британская кухня","title_en":"British Cuisine","p1":115,"p2":118,"chunks":[{"pre":"British cuisine is simple. Puddings, stews, pies and breads are","post":"British dishes. Many of them are cooked and eaten on holidays.","label":"TRADITION","answer":"traditional","no":29},{"pre":"The choice of dishes has been influenced by the climate, history and","post":"position of the country.","label":"GEOGRAPHY","answer":"geographical","no":30},{"pre":"England is","post":"for its butter and cheese. The most popular of them is, of course, cheddar.","label":"FAME","answer":"famous","no":31},{"pre":"Scotland is known for its","post":"meat dishes and cakes.","label":"TASTE","answer":"tasty","no":32},{"pre":"Wales has a strong","post":"culture. As a result, Welsh cookery includes a lot of seafood, such as shrimps and crabs.","label":"FISH","answer":"fishing","no":33},{"pre":"However, nowadays most British restaurants offer food from different parts of the world. The choice depends only on your pocketbook and your","post":".","label":"IMAGINE","answer":"imagination","no":34}]},{"idx":46,"title":"День отца","title_en":"Father's Day","p1":118,"p2":120,"chunks":[{"pre":"Father’s Day in the UK is on the third Sunday in June. We enjoy this day very much and always arrange a","post":"at home.","label":"CELEBRATE","answer":"celebration","no":29},{"pre":"Our dad deserves it – he is the most","post":"person I’ve ever met.","label":"AMAZE","answer":"amazing","no":30},{"pre":"He works as a train","post":"and he loves his job, though it takes time and energy.","label":"DRIVE","answer":"driver","no":31},{"pre":"He cannot spend lots of time with us, but when he is at home, we have a","post":"time all together.","label":"WONDER","answer":"wonderful","no":32},{"pre":"Dad is a very","post":"person and often invents new games for us.","label":"CREATE","answer":"creative","no":33},{"pre":"There are three children in our family and we always prepare a present for our dad together. Last time it was a large,","post":"book about the history of trains. The book starts with the invention of the first train and tells the whole story of the railway up to the present day.","label":"COLOUR","answer":"colourful","no":34}]},{"idx":47,"title":"Погода","title_en":"The Weather","p1":121,"p2":123,"chunks":[{"pre":"People in Britain often talk about climate and weather. They usually complain about their","post":"weather.","label":"CHANGE","answer":"changeable","no":29},{"pre":"However, there are parts of the world where extreme weather causes real dangers to the","post":".","label":"POPULATE","answer":"population","no":30},{"pre":"Sandstorms, tornadoes and floods","post":"cause massive destruction.","label":"REGULAR","answer":"regularly","no":31},{"pre":"Lots of people become","post":".","label":"HOME","answer":"homeless","no":32},{"pre":"To prevent this destruction, it’s important to forecast disasters in advance. Japan is the world","post":"in using new technology for this purpose.","label":"LEAD","answer":"leader","no":33},{"pre":"The Japanese have also worked out an","post":"system of informing people: phone companies automatically notify their customers about emergencies and disasters. These warnings are very efficient, and free of charge.","label":"EFFECT","answer":"effective","no":34}]},{"idx":48,"title":"Выбор профессии","title_en":"Choosing a Career","p1":124,"p2":125,"chunks":[{"pre":"Choosing a career is one of the most difficult choices we have to make in our lives. There are lots of interesting and","post":"professions, but which of them is the right choice for you?","label":"EXCITE","answer":"exciting","no":29},{"pre":"Researchers who work in","post":"and sociology asked people across the UK what their dream job would be.","label":"EDUCATE","answer":"education","no":30},{"pre":"And the results were quite","post":".","label":"EXPECTED","answer":"unexpected","no":31},{"pre":"According to the survey, people find modest jobs like charity work or gardening the most","post":".","label":"ATTRACT","answer":"attractive","no":32},{"pre":"Often at the top of their list are jobs such as a nurse or a","post":".","label":"TEACH","answer":"teacher","no":33},{"pre":"The study also shows that people in the UK are very","post":"and focus on the dream jobs they have a realistic chance of getting.","label":"PRACTICE","answer":"practical","no":34}]},{"idx":49,"title":"Экотуризм","title_en":"Ecotourism","p1":126,"p2":128,"chunks":[{"pre":"Ecotourism is getting more and more popular. It offers two things at once:","post":"and entertainment.","label":"EDUCATE","answer":"education","no":29},{"pre":"Most people agree that ecotourism is the most","post":"branch of tourism.","label":"HARM","answer":"harmless","no":30},{"pre":"It makes profit without destroying","post":"resources.","label":"NATURE","answer":"natural","no":31},{"pre":"When tourists choose eco trips, they stay in local houses with local people, not in","post":"hotels. They travel on foot, by boat, bicycle or elephant to avoid pollution.","label":"EXPENSE","answer":"expensive","no":32},{"pre":"However, such trips are not at all cheap. This is","post":"the only disadvantage. But you can apply the principles of ecotourism every time you go on a normal holiday.","label":"PROBABLE","answer":"probably","no":33},{"pre":"You should remember that you’re only a","post":"and be as careful as possible.","label":"VISIT","answer":"visitor","no":34}]},{"idx":50,"title":"Шопинг в Лондоне","title_en":"Shopping in London","p1":129,"p2":131,"chunks":[{"pre":"The best thing about shopping in London is that there really are hundreds of cool shops selling","post":"clothes.","label":"FASHION","answer":"fashionable","no":29},{"pre":"Only here you can find a wide choice of","post":"and unique shops.","label":"ORIGIN","answer":"original","no":30},{"pre":"Sometimes you can buy","post":"things there.","label":"WONDER","answer":"wonderful","no":31},{"pre":"You can spend a whole day in a shopping centre, have an","post":"lunchtime in one of the European or English restaurants,","label":"AMAZE","answer":"amazing","no":32},{"pre":"see a new film in the cinema and even enjoy a","post":".","label":"PERFORM","answer":"performance","no":33},{"pre":"But be","post":"– London shops are expensive! Don’t leave all your money in the shopping centre.","label":"CARE","answer":"careful","no":34}]},{"idx":51,"title":"Бездомные собаки Москвы","title_en":"Stray Dogs of Moscow","p1":131,"p2":133,"chunks":[{"pre":"In Moscow, there are approximately 35,000 dogs living on the streets. Some of these","post":"animals were born there.","label":"HOME","answer":"homeless","no":29},{"pre":"Others are just","post":"pets that have been abandoned by their owners.","label":"LUCKY","answer":"unlucky","no":30},{"pre":"For many dogs the city may be a","post":"place to live in.","label":"DANGER","answer":"dangerous","no":31},{"pre":"However, scientists were surprised to find out how","post":"some animals can adapt to urban life. Some dogs have even learnt to use the city’s metro system!","label":"EASY","answer":"easily","no":32},{"pre":"We still don’t know how the dogs find out when to get off the train. One","post":"is that they use their excellent sense of smell to recognise the scents of their favourite destinations.","label":"SUGGEST","answer":"suggestion","no":33},{"pre":"Another idea is that they are able to remember the design of","post":"stations and find the station they need.","label":"FAME","answer":"famous","no":34}]},{"idx":52,"title":"Природа России","title_en":"The Nature of Russia","p1":134,"p2":136,"chunks":[{"pre":"Russia is a large country with great diversity in flora and fauna. There are several large","post":"parks in Russia.","label":"NATION","answer":"national","no":29},{"pre":"A lot of different animals live there. Wolves are probably the best known, and are very well studied animals, so we have enough","post":"about their diet and behaviour.","label":"INFORM","answer":"information","no":30},{"pre":"The wolf is a good","post":".","label":"HUNT","answer":"hunter","no":31},{"pre":"They usually hunt wild animals like deer and hares, but sometimes they can attack sheep, goats, and cows. The wolf tries to avoid people and only goes into villages when he is","post":"hungry.","label":"REAL","answer":"really","no":32},{"pre":"In some","post":"tales, the wolf is often represented as a clever animal that helps the main character, Ivan.","label":"RUSSIA","answer":"russian","no":33},{"pre":"The wolf is usually direct and","post":"and helps Ivan to cope with many difficult problems.","label":"CREATE","answer":"creative","no":34}]},{"idx":53,"title":"Детские таланты","title_en":"Children's Talents","p1":137,"p2":138,"chunks":[{"pre":"There is a popular opinion that all children are talented. It’s true - children are curious and have a good","post":".","label":"IMAGINE","answer":"imagination","no":29},{"pre":"It helps them make","post":"things from very routine objects like stones, leaves, or strips of fabric.","label":"AMAZE","answer":"amazing","no":30},{"pre":"Coloured paper, watercolours and pencils stimulate their","post":"minds a lot too!","label":"CREATE","answer":"creative","no":31},{"pre":"However, sometimes parents may","post":"of their children’s artistic activities like drawing on the walls and indoor experiments with fireworks.","label":"APPROVE","answer":"disapprove","no":32},{"pre":"But","post":"is not a good solution! Any art activity develops children’s brains and stimulates their ability in science.","label":"PUNISH","answer":"punishment","no":33},{"pre":"Be","post":"with your children’s natural talents. Never stop them doing an activity but instead create an appropriate and safe environment for it.","label":"CARE","answer":"careful","no":34}]},{"idx":54,"title":"Новости","title_en":"The News","p1":139,"p2":141,"chunks":[{"pre":"How do people learn the news? About a century ago people got","post":"from newspapers since they were the only mass media that existed in those times.","label":"INFORM","answer":"information","no":29},{"pre":"Radio and television seemed","post":"inventions as they broadcasted audio and visual images.","label":"WONDER","answer":"wonderful","no":30},{"pre":"The Internet has changed the situation dramatically. Now the audience has an opportunity to create the news, share their","post":"knowledge and express their opinions.","label":"PERSON","answer":"personal","no":31},{"pre":"The Internet supposes interaction, which makes it very","post":"to people.","label":"ATTRACT","answer":"attractive","no":32},{"pre":"And what about the newspapers? Will they","post":"in the near future?","label":"APPEAR","answer":"disappear","no":33},{"pre":"I wish they wouldn’t as I like starting my day with a cup of coffee and a","post":"newspaper.","label":"TRADITION","answer":"traditional","no":34}]},{"idx":55,"title":"Хрустальный дворец","title_en":"The Crystal Palace","p1":142,"p2":144,"chunks":[{"pre":"Early in her reign, Queen Victoria and her husband, Prince Albert, had a plan to hold a great world-wide exhibition of modern art and design. Sir Joseph Paxton, a botanist and landscape","post":", won the competition to create the central exhibition hall.","label":"DESIGN","answer":"designer","no":29},{"pre":"The","post":"he produced is still admired by architects today.","label":"BUILD","answer":"building","no":30},{"pre":"Although at that time many thought it was","post":"to realize such a project.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"In 1851, Paxton constructed his Crystal Palace – an","post":"glass and iron pavilion, over a third of a mile long, with 800,000 square feet of floor space. The construction was an ultramodern iron frame with glass panels.","label":"AMAZE","answer":"amazing","no":32},{"pre":"The exhibition was very","post":"– it drew over six million visitors.","label":"SUCCESS","answer":"successful","no":33},{"pre":"","post":", the Crystal Palace was taken apart in 1854.","label":"UNFORTUNATE","answer":"unfortunately","no":34}]},{"idx":56,"title":"Поездка в Венецию","title_en":"A Trip to Venice","p1":144,"p2":146,"chunks":[{"pre":"Last spring my best friend Isabelle and I booked a holiday in Venice. We rented a small apartment for a week with a","post":"view of the town. At the last moment another friend, Linda, asked if she could come with us.","label":"WONDER","answer":"wonderful","no":29},{"pre":"She was a","post":", cheerful girl and we were glad to have her join us.","label":"FRIEND","answer":"friendly","no":30},{"pre":"Venice was a","post":"place and we enjoyed our trip greatly.","label":"BEAUTY","answer":"beautiful","no":31},{"pre":"Linda was fond of history and she told us lots of","post":"facts about the town.","label":"INTEREST","answer":"interesting","no":32},{"pre":"We also liked the Italian food very much. The waiter in the nearby pizzeria was a boy from Britain, so we never had any problems with","post":".","label":"COMMUNICATE","answer":"communication","no":33},{"pre":"The only","post":"thing about Venice was the weather. It was unusually cold and windy that week.","label":"PLEASANT","answer":"unpleasant","no":34}]},{"idx":57,"title":"Солнце и настроение","title_en":"Sunshine and Mood","p1":147,"p2":149,"chunks":[{"pre":"Scientists have found that there is a direct","post":"between sunshine and our good mood.","label":"CONNECT","answer":"connection","no":29},{"pre":"They noticed that people are kinder and more","post":"and easy-going when the sun is out.","label":"HELP","answer":"helpful","no":30},{"pre":"Sunlight","post":"improves negative moods and makes us feel less tired and more energetic.","label":"DEFINITE","answer":"definitely","no":31},{"pre":"On the other hand, when it is hot people did not feel","post":".","label":"COMFORT","answer":"comfortable","no":32},{"pre":"On","post":"days people say they’re less satisfied with their lives. But whatever the weather is, it’s important to spend enough time outdoors.","label":"RAIN","answer":"rainy","no":33},{"pre":"Fresh air and sports can make any day feel","post":"!","label":"AMAZE","answer":"amazing","no":34}]},{"idx":58,"title":"Национальная идентичность","title_en":"National Identity","p1":150,"p2":151,"chunks":[{"pre":"If someone asks what your nationality is, how do you answer? For British people","post":"identity is a complex issue.","label":"NATION","answer":"national","no":29},{"pre":"Take me for example. I carry a passport issued by the British","post":". I was born in England, but my Mum is Scottish and my Granny is from Northern Ireland. So what am I?","label":"GOVERN","answer":"government","no":30},{"pre":"","post":", I am all of them: English, Irish, Scottish and British.","label":"ACTUAL","answer":"actually","no":31},{"pre":"Each of the ‘nations’ has a lot in common but they also have their own unique culture and","post":"lifestyle.","label":"TRADITION","answer":"traditional","no":32},{"pre":"They","post":"it when people call them English.","label":"LIKE","answer":"dislike","no":33},{"pre":"And perhaps the most important","post":"of all – each nation has its own football team!","label":"DIFFER","answer":"difference","no":34}]},{"idx":59,"title":"Святой Патрик","title_en":"St Patrick","p1":152,"p2":154,"chunks":[{"pre":"St Patrick is the patron saint of Ireland. St Patrick is","post":"for his heroic deeds.","label":"FAME","answer":"famous","no":29},{"pre":"People gladly believe in","post":"tales about St Patrick and don’t look for any historical evidence to prove them.","label":"AMAZE","answer":"amazing","no":30},{"pre":"And the facts often","post":"with the tales. For example, an old legend says that St Patrick drove all the snakes out of Ireland.","label":"AGREE","answer":"disagree","no":31},{"pre":"This myth is actually untrue. At the time snakes appeared on the planet, Ireland was","post":"covered by water.","label":"COMPLETE","answer":"completely","no":32},{"pre":"Now it is an island which means it is surrounded by water. The water makes it","post":"for snakes to get to the island.","label":"POSSIBLE","answer":"impossible","no":33},{"pre":"The same","post":"is true for New Zealand, Greenland, and many other islands.","label":"SITUATE","answer":"situation","no":34}]},{"idx":60,"title":"Курс анимации (мультфильмы)","title_en":"An Animation Course (Cartoons)","p1":154,"p2":156,"chunks":[{"pre":"I’m not a child but I still like cartoons and animated films.","post":", I enrolled in an animation course in our university.","label":"RECENT","answer":"recently","no":29},{"pre":"The","post":"of the course explained to us how animated films are made.","label":"TEACH","answer":"teacher","no":30},{"pre":"Basically, animation is just a series of pictures with a character. Each picture is a little different. When you show the pictures","post":"fast, it looks like they are moving.","label":"REAL","answer":"really","no":31},{"pre":"Some people say animation is not a serious thing. I strongly","post":".","label":"AGREE","answer":"agree","no":32},{"pre":"Animated films may be","post":"but clever and useful to learn new skills.","label":"FUN","answer":"funny","no":33},{"pre":"I believe they can be used in many spheres, and most importantly of all in","post":".","label":"EDUCATE","answer":"education","no":34}]},{"idx":61,"title":"Семья Тёрнеров и снег","title_en":"The Turners and Snow","p1":157,"p2":159,"chunks":[{"pre":"The Turners were not used to snow. The most they ever got in Birmingham was an inch or so each winter. Even that happened quite","post":".","label":"RARE","answer":"rarely","no":29},{"pre":"The","post":"thing was that a tiny bit of snow was enough to cancel school and even to close some businesses.","label":"FUN","answer":"funny","no":30},{"pre":"One night, in March of 1993, something very","post":"happened.","label":"EXCITE","answer":"exciting","no":31},{"pre":"Very cold air from Canada created the ‘Storm of the Century’. When the Turner kids woke up on Saturday morning, there were 17 inches of","post":"snow as far as the eye could see.","label":"WONDER","answer":"wonderful","no":32},{"pre":"The Turners were in shock. They had no idea what to do. Though Mr. Turner was an experienced","post":"he chose to leave his car in the garage.","label":"DRIVE","answer":"driver","no":33},{"pre":"He wanted the whole family to stay at home but it was natural for the kids to","post":"with him. They put on the warmest clothes they had and ran outside to enjoy the snow.","label":"AGREE","answer":"disagree","no":34}]},{"idx":62,"title":"Профессии и пол","title_en":"Jobs and Gender","p1":159,"p2":162,"chunks":[{"pre":"There is a belief that some jobs suit men better than women and some other jobs are more appropriate for women than for men. Nowadays, women more and more often take jobs that","post":"were done by men.","label":"TRADITIONAL","answer":"traditionally","no":29},{"pre":"A lot of women do","post":"and difficult jobs, becoming astronauts, pilots, and firefighters.","label":"DANGER","answer":"dangerous","no":30},{"pre":"No one is surprised when a girl wants to be a police officer or a train","post":".","label":"DRIVE","answer":"driver","no":31},{"pre":"In sports you can see a similar","post":".","label":"SITUATE","answer":"situation","no":32},{"pre":"Girls play football, ice hockey, go boxing and do other sports that seem to be","post":"for women.","label":"USUAL","answer":"unusual","no":33},{"pre":"But the girls say that it is","post":"and they cannot see any reason why they should not go into the sport they like.","label":"EXCITE","answer":"exciting","no":34}]},{"idx":63,"title":"Акулы","title_en":"Sharks","p1":162,"p2":164,"chunks":[{"pre":"Sam went to the giant aquarium near his house at least three times a week. He liked the fish and crabs, but the most","post":"creatures there were sharks.","label":"WONDER","answer":"wonderful","no":29},{"pre":"Sam could watch them for hours. He took photos through the glass and collected","post":"about them.","label":"INFORM","answer":"information","no":30},{"pre":"It surprised him how fast a massive shark could be. Before the aquarium opened, Sam thought it was","post":"for sharks to be so quick and graceful.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"He knew that sharks were","post":"but they seldom attacked people.","label":"DANGER","answer":"dangerous","no":32},{"pre":"Many people, however, had hunted them and sharks had become endangered.","post":", now there were laws protecting sharks.","label":"FORTUNATE","answer":"fortunately","no":33},{"pre":"In the future, Sam wanted to be a","post":"and study sharks in the wild.","label":"SCIENCE","answer":"scientist","no":34}]},{"idx":64,"title":"Языковая школа","title_en":"A Language School","p1":164,"p2":167,"chunks":[{"pre":"Last year I decided to take an English course in Britain. When I called the language school, the","post":"explained to me everything about the school and the courses.","label":"MANAGE","answer":"manager","no":29},{"pre":"They had an","post":"range of courses – for all levels and ages. As for the accommodation, there were two options: staying in a student hostel or living with a host family.","label":"IMPRESS","answer":"impressive","no":30},{"pre":"Naturally enough, I wanted to choose the","post":"community of the hostel.","label":"NATIONAL","answer":"international","no":31},{"pre":"","post":", my parents strongly disagreed with my choice, and I had to stay with the host family.","label":"FORTUNATELY","answer":"unfortunately","no":32},{"pre":"And I didn’t regret it! My host family was","post":".","label":"WONDER","answer":"wonderful","no":33},{"pre":"They told me a lot about their country and were very curious about mine. We talked a lot and when I came back home, I could speak English","post":"!","label":"FLUENT","answer":"fluently","no":34}]},{"idx":65,"title":"Парикмахер из Будапешта","title_en":"A Hairdresser from Budapest","p1":167,"p2":169,"chunks":[{"pre":"Have you heard of a Tadeus Bodnar? He is a","post":"Hungarian hairdresser.","label":"FAME","answer":"famous","no":29},{"pre":"Not long ago he stopped using the","post":"scissors and comb. Now his instruments are axes, irons and vacuum cleaners.","label":"TRADITION","answer":"traditional","no":30},{"pre":"Now he is very","post":"and happy because with his innovative techniques he can express himself better.","label":"SUCCESS","answer":"successful","no":31},{"pre":"He cuts hair in his shop in Budapest by chopping it with an axe. Then he styles the hair using a vacuum cleaner, or straightens it with an iron. It’s difficult to believe but the extravagant hairdresser is very popular. Many people find him very","post":".","label":"CREATE","answer":"creative","no":32},{"pre":"Every day there’s an","post":"line of people streaming to his shop.","label":"END","answer":"endless","no":33},{"pre":"They wish to change their","post":"and have a thrilling, new experience.","label":"APPEAR","answer":"appearance","no":34}]},{"idx":66,"title":"Изучение языков","title_en":"Learning Languages","p1":170,"p2":172,"chunks":[{"pre":"Learning languages is important nowadays. It is interesting and","post":".","label":"USE","answer":"useful","no":29},{"pre":"Language skills help people to travel, study, and establish","post":"links with colleagues from other countries.","label":"PROFESSION","answer":"professional","no":30},{"pre":"Some people say that learning languages is easy but others strongly","post":".","label":"AGREE","answer":"disagree","no":31},{"pre":"They say that learning languages takes a lot of time and they are not happy with their progress anyway. Meanwhile, there are some strategies that can make you a successful language","post":"and save your time.","label":"LEARN","answer":"learner","no":32},{"pre":"The first idea is watching films in the original. If the films are","post":", learning is just fun, not hard work.","label":"INTEREST","answer":"interesting","no":33},{"pre":"Online and live","post":"with people in the language you are learning also helps a lot.","label":"COMMUNICATE","answer":"communication","no":34}]},{"idx":67,"title":"Стрит-арт","title_en":"Street Art","p1":172,"p2":175,"chunks":[{"pre":"Not everyone likes street art.","post":"nobody asks owners’ permission before drawing graffiti on their houses.","label":"USUAL","answer":"usually","no":29},{"pre":"Sometimes the drawings may be","post":"and nice but sometimes messy and ugly.","label":"INTEREST","answer":"interesting","no":30},{"pre":"What is graffiti – a form of art or vandalism? It depends on the drawing, I think. A friend of mine, John, is a street","post":".","label":"ART","answer":"artist","no":31},{"pre":"He says that street art is a form of","post":".","label":"COMMUNICATE","answer":"communication","no":32},{"pre":"A person can tell you nice or rude things, can’t he? As for John, he is a really nice and","post":"person.","label":"CREATE","answer":"creative","no":33},{"pre":"He enjoys drawing","post":"characters from animated films. When my neighbours saw his drawings, they asked him to paint some pictures on the wall of their house. Just to make it look brighter and more positive.","label":"VARY","answer":"various","no":34}]},{"idx":68,"title":"Поездка в Таиланд","title_en":"A Trip to Thailand","p1":175,"p2":177,"chunks":[{"pre":"Last year my friend Mia and I went on holiday to Thailand. We stayed in a","post":"resort which is popular with tourists.","label":"FAME","answer":"famous","no":29},{"pre":"We were very","post":"with the weather and we spent most of our days on the beach.","label":"LUCK","answer":"lucky","no":30},{"pre":"The ocean was","post":"– the water was clear and warm.","label":"WONDER","answer":"wonderful","no":31},{"pre":"Thailand is a former French colony and that’s why French is very popular there. Mia was delighted with this fact because she learns French, she wants to be a","post":"of French, and she was able to practise the language there. She is also interested in architecture and she found some fine examples of the French colonial style in Thailand.","label":"TEACH","answer":"teacher","no":32},{"pre":"It was an","post":"trip for me too. I am a photographer and I took lots of pictures of people and nature.","label":"FORGETTABLE","answer":"unforgettable","no":33},{"pre":"Several magazines found my photos","post":"enough to publish. I feel very proud of that.","label":"INTEREST","answer":"interesting","no":34}]},{"idx":69,"title":"Майкл Уилкинс","title_en":"Michael Wilkins","p1":178,"p2":180,"chunks":[{"pre":"Recently my neighbour Michael Wilkins got a job in sales. However, soon he found out that being a sales","post":"did not make him happy.","label":"MANAGE","answer":"manager","no":29},{"pre":"He had to work long hours, and the job was","post":"and demanding.","label":"STRESS","answer":"stressful","no":30},{"pre":"The atmosphere in the office was very","post":"and the workers often quarreled with each other.","label":"FRIENDLY","answer":"unfriendly","no":31},{"pre":"So Michael decided to look for a more","post":"job.","label":"ATTRACT","answer":"attractive","no":32},{"pre":"In the local newspaper, he saw an","post":"from a pizzeria. It was close to his house and they needed a waiter. Michael decided to apply and didn’t regret it.","label":"ADVERTISE","answer":"advertisement","no":33},{"pre":"“It’s good to feed people. I enjoy seeing them smile – it’s important, isn’t it?” Michael says. Next week he’s going to take a cooking course. On completing it, he will be able to make","post":"pizzas himself!","label":"TASTE","answer":"tasty","no":34}]},{"idx":70,"title":"Испанский в Барселоне","title_en":"Spanish in Barcelona","p1":181,"p2":182,"chunks":[{"pre":"Last year I learnt Spanish in Barcelona. Spain is an","post":"country and I enjoyed my time there very much.","label":"AMAZE","answer":"amazing","no":29},{"pre":"My flatmates were two girls from Germany. They were nice but","post":"was a real problem for us because I didn’t speak German and they didn’t speak English, my first language.","label":"COMMUNICATE","answer":"communication","no":30},{"pre":"Sometimes we felt absolutely","post":"because we were not able to understand each other. However, it gave us additional motivation to learn Spanish!","label":"HELP","answer":"helpless","no":31},{"pre":"Very soon my teacher told me that I was speaking it","post":". He was happy with my progress.","label":"FLUENT","answer":"fluently","no":32},{"pre":"My flatmates’ grades were","post":"too!","label":"IMPRESS","answer":"impressive","no":33},{"pre":"It proved that practice is very important and if you want to speak a foreign language like a native","post":", you should practise it a lot.","label":"SPEAK","answer":"speaker","no":34}]},{"idx":71,"title":"Рэй Курцвейл","title_en":"Ray Kurzweil","p1":183,"p2":185,"chunks":[{"pre":"Ray Kurzweil is a very popular figure in the field of science. He is a leading computer","post":"who has made lots of predictions about the future of humanity.","label":"SCIENCE","answer":"scientist","no":29},{"pre":"So far he has written six books about artificial intelligence, and four of them have become","post":"best sellers in the USA.","label":"NATION","answer":"national","no":30},{"pre":"Ray strongly believes that soon computer intelligence will be a billion times more","post":"than the human brain.","label":"POWER","answer":"powerful","no":31},{"pre":"However, lots of experts don’t believe it and say that it is absolutely","post":".","label":"POSSIBLE","answer":"impossible","no":32},{"pre":"Kurzweil disagrees with them and says that we are already a human-machine civilization. We already use high level technology to diagnose diseases, provide","post":", and develop new technologies.","label":"EDUCATE","answer":"education","no":33},{"pre":"Kurzweil thinks that by 2030, computers will do more","post":"tasks. They will be able to understand ordinary spoken language and show emotions.","label":"IMPRESS","answer":"impressive","no":34}]},{"idx":72,"title":"Мобильные телефоны","title_en":"Mobile Phones","p1":186,"p2":188,"chunks":[{"pre":"People spend hours talking on their mobile phones. There is an opinion that it may be","post":"to their health, but it is difficult to know for sure.","label":"HARM","answer":"harmful","no":29},{"pre":"Some research shows that mobile phones may cause brain problems. On the other hand, some doctors say mobiles are not","post":"at all.","label":"DANGER","answer":"dangerous","no":30},{"pre":"No matter what doctors say, it’s just","post":"to live without a mobile phone today.","label":"POSSIBLE","answer":"impossible","no":31},{"pre":"It has become a very","post":"device and people can’t do without it.","label":"USE","answer":"useful","no":32},{"pre":"It makes our life","post":"and saves time.","label":"COMFORT","answer":"comfortable","no":33},{"pre":"People can get in touch with each other quickly. Mobile phones make","post":"easier.","label":"COMMUNICATE","answer":"communication","no":34}]},{"idx":73,"title":"Встреча с Натали","title_en":"Meeting Natalie","p1":188,"p2":190,"chunks":[{"pre":"I unexpectedly met my old friend Natalie at a metro station in Paris. I recognised her at once though we hadn’t seen each other for ten years. Now she works as a","post":"for Le Figaro newspaper.","label":"REPORT","answer":"reporter","no":29},{"pre":"Our","post":"began when we were at school. After school, Natalie left Britain. French was her favourite subject and she went to university in Paris.","label":"FRIEND","answer":"friendship","no":30},{"pre":"Now she is a very","post":"journalist. Her life is busy and exciting.","label":"SUCCESS","answer":"successful","no":31},{"pre":"I was","post":"that she managed to find some time for me.","label":"LUCK","answer":"lucky","no":32},{"pre":"Natalie made my visit to Paris","post":". She took me to the most interesting places in the city. In the evening we even watched a performance at The Grand Opera House.","label":"FORGETTABLE","answer":"unforgettable","no":33},{"pre":"It is one of the most","post":"opera houses in the world.","label":"FAME","answer":"famous","no":34}]}];
+
+/* ---------- состояние ---------- */
+const STORE_KEY = "fipi_texts_v1";
+let state = { name: "", attempts: {} };   // attempts[idx] = [{date, score, total, typed:[]}...]
+let current = 0;                           // индекс текста в DATA
+let filter = "all";
+let revealed = false;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const s = JSON.parse(raw);
+      if(s && typeof s === "object"){
+        state.name = typeof s.name === "string" ? s.name : "";
+        state.attempts = (s.attempts && typeof s.attempts === "object") ? s.attempts : {};
+      }
+    }
+  }catch(e){ /* приватный режим и т.п. */ }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- утилиты ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+const UK2US = {
+  colour:"color", colourful:"colorful", coloured:"colored", traveller:"traveler",
+  travelling:"traveling", travelled:"traveled", travelling:"traveling",
+  learnt:"learned", practised:"practiced", practising:"practicing", practise:"practice",
+  favourite:"favorite", theatre:"theater", centre:"center", metre:"meter", litre:"liter",
+  realise:"realize", organise:"organize", apologise:"apologize", analyse:"analyze",
+  defence:"defense", offence:"offense", catalogue:"catalog", dialogue:"dialog",
+  honour:"honor", humour:"humor", labour:"labor", neighbour:"neighbor", rumour:"rumor"
+};
+function fold(s){
+  s = String(s == null ? "" : s).trim().toLowerCase();
+  s = s.replace(/[’'`´]/g, "").replace(/ё/g, "е");
+  s = s.replace(/[^a-zа-я0-9-]+/g, "");
+  s = s.replace(/^-+|-+$/g, "");
+  return UK2US[s] || s;
+}
+function gradeOne(typed, answer){
+  return fold(typed) !== "" && fold(typed) === fold(answer);
+}
+function nowStamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function bestScore(idx){
+  const arr = state.attempts[idx] || [];
+  return arr.length ? Math.max(...arr.map(a => a.score)) : -1;
+}
+function textStatus(idx){
+  const arr = state.attempts[idx] || [];
+  if(!arr.length) return "none";
+  return bestScore(idx) >= 6 ? "ok" : "err";
+}
+function statusLabel(st){
+  return st === "ok" ? "Освоено" : st === "err" ? "С ошибками" : "Не начато";
+}
+
+/* ---------- список текстов ---------- */
+function renderList(){
+  const q = fold($("#search").value);
+  const box = $("#tlist");
+  box.innerHTML = "";
+  DATA.forEach((t, i) => {
+    const st = textStatus(i);
+    if(filter !== "all" && st !== filter) return;
+    if(q && !fold(t.title).includes(q) && !fold(t.title_en).includes(q)) return;
+    const b = bestScore(i);
+    const scoreTxt = b < 0 ? "" : `${b}/6`;
+    const el = document.createElement("button");
+    el.className = "titem" + (i === current ? " on" : "");
+    el.innerHTML =
+      `<span class="tno">${t.idx}</span>
+       <span class="tt"><span class="nm">${esc(t.title_en)}</span>
+       <span class="nen">${esc(t.title)}</span>
+       <span class="pg">стр. ${t.p1}–${t.p2}${scoreTxt ? " · лучшее " + scoreTxt : ""}</span></span>
+       <span class="st ${st}">${st === "ok" ? "6/6 ✓" : statusLabel(st)}</span>`;
+    el.addEventListener("click", () => selectText(i));
+    box.appendChild(el);
+  });
+  // счётчики чипов
+  const counts = { all: DATA.length, none: 0, err: 0, ok: 0 };
+  DATA.forEach((_, i) => counts[textStatus(i)]++);
+  document.querySelectorAll(".chip").forEach(c => {
+    const f = c.dataset.f;
+    c.querySelector("b").textContent = counts[f];
+  });
+}
+
+/* ---------- текст ---------- */
+function renderText(){
+  const t = DATA[current];
+  revealed = false;
+  const att = state.attempts[current] || [];
+  const last = att.length ? att[att.length - 1] : null;
+  let html = `
+    <div class="thead">
+      <h2>${esc(t.title_en)}<span class="hen">${esc(t.title)}</span></h2>
+    </div>
+    <div class="tmeta">
+      <span class="pill">Текст <b>${t.idx}</b> из 73</span>
+      <span class="pill">страницы <b>${t.p1}–${t.p2}</b></span>
+      <span class="pill">попыток: <b>${att.length}</b></span>
+      <span class="pill">лучший результат: <b>${bestScore(current) < 0 ? "—" : bestScore(current) + "/6"}</b></span>
+    </div>
+    <div class="tasknote">
+      Прочитайте текст. Впишите в пропуски 29–34 слова, образованные от данных в скобках.
+      Каждый пропуск соответствует отдельному заданию 29–34.
+    </div>
+    <div class="textbody" id="textbody">`;
+  t.chunks.forEach((c, ci) => {
+    const n = c.no;
+    const preGlue = !c.pre ? "" : /[(\[{«]$/.test(c.pre) ? "" : " ";
+    const postGlue = !c.post ? "" : /^[.,;:!?)\]}»]/.test(c.post) ? "" : " ";
+    html += `${esc(c.pre)}${preGlue}<span class="gap"><input class="blank" id="blank_${ci}" data-ci="${ci}" type="text"
+        autocomplete="off" autocapitalize="off" spellcheck="false" size="${Math.max(8, c.answer.length + 2)}"
+        aria-label="Задание ${n}"><span class="gaplabel">(${esc(c.label)})</span><span class="gapnote" id="note_${ci}"></span></span>${postGlue}${esc(c.post)} `;
+  });
+  html += `</div>
+    <div class="actions">
+      <button class="primary" id="btnCheck">Проверить</button>
+      <button id="btnReveal">Показать ответы</button>
+      <button id="btnReset">Ещё раз</button>
+      <span class="spacer"></span>
+      <button id="btnReport3">📄 Отчёт по тексту</button>
+    </div>
+    <div class="result" id="resultBox">
+      <div class="score" id="scoreLine"></div>
+      <div class="tip" id="scoreTip"></div>
+      <div class="review" id="reviewBox"><h4>Разбор</h4><ul id="reviewList"></ul></div>
+    </div>
+    <div class="history">
+      <h3>История попыток — ${esc(t.title_en)} / ${esc(t.title)}</h3>
+      <div id="historyBox"></div>
+    </div>`;
+  $("#main").innerHTML = html;
+  $("#navCur").innerHTML = `<b>${esc(t.title_en)}</b> <span style="color:var(--muted)">(${esc(t.title)})</span> · текст ${t.idx}/73`;
+  renderHistory();
+
+  $("#btnCheck").addEventListener("click", check);
+  $("#btnReveal").addEventListener("click", toggleReveal);
+  $("#btnReset").addEventListener("click", resetAll);
+  $("#btnReport3").addEventListener("click", openReport);
+
+  // поля: Enter → дальше, Ctrl+Enter → проверить
+  const blanks = document.querySelectorAll(".blank");
+  blanks.forEach((el, i) => {
+    el.addEventListener("keydown", e => {
+      if(e.key === "Enter"){
+        e.preventDefault();
+        if(e.ctrlKey || e.metaKey){ check(); return; }
+        const next = blanks[i + 1];
+        if(next){ next.focus(); next.select(); }
+        else check();
+      }
+    });
+  });
+  if(blanks[0]) blanks[0].focus();
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function renderHistory(){
+  const att = state.attempts[current] || [];
+  const box = $("#historyBox");
+  if(!att.length){ box.innerHTML = `<div class="empty">Попыток пока нет.</div>`; return; }
+  let h = `<table><tr><th>#</th><th>Дата</th><th>Оценка</th><th>Слова ученика</th></tr>`;
+  att.forEach((a, i) => {
+    const typed = (a.typed || []).map((w, j) => {
+      const ok = gradeOne(w, DATA[current].chunks[j].answer);
+      return `${DATA[current].chunks[j].no}: ${ok ? "" : "<s style='color:#e02424'>"}${esc(w || "—")}${ok ? "" : "</s>"}`;
+    }).join(" · ");
+    h += `<tr><td class="mono">${i + 1}</td><td>${esc(a.date)}</td>
+      <td><b>${a.score}/${a.total}</b></td><td class="mono">${typed}</td></tr>`;
+  });
+  h += `</table>`;
+  box.innerHTML = h;
+}
+
+/* ---------- проверка / разбор / сброс ---------- */
+function check(){
+  const t = DATA[current];
+  const typed = t.chunks.map((_, ci) => document.getElementById("blank_" + ci).value);
+  let score = 0;
+  t.chunks.forEach((c, ci) => {
+    const el = document.getElementById("blank_" + ci);
+    const ok = gradeOne(typed[ci], c.answer);
+    el.classList.remove("ok", "bad");
+    el.classList.add(ok ? "ok" : "bad");
+    if(ok) score++;
+    const note = document.getElementById("note_" + ci);
+    note.innerHTML = ok ? `✓ ${esc(c.answer)}` : `правильно: <b>${esc(c.answer)}</b>`;
+    note.classList.toggle("show", !ok && revealed);
+    note.parentElement.classList.toggle("hasnote", !ok && revealed);
+  });
+  $("#textbody").classList.add("checked");
+
+  const box = $("#resultBox");
+  box.classList.remove("good", "mid", "low");
+  box.classList.add(score === 6 ? "good" : score >= 4 ? "mid" : "low", "show");
+  $("#scoreLine").innerHTML = `Результат: ${score} / 6 <small>(проверка без учёта регистра и британских/американских вариантов)</small>`;
+  $("#scoreTip").textContent = score === 6
+    ? "Все пропуски заполнены верно — отлично!"
+    : "Нажмите «Показать ответы», чтобы увидеть разбор с правильными ответами.";
+  renderReview(typed);
+  $("#reviewBox").classList.remove("show");
+
+  // история
+  const arr = state.attempts[current] = state.attempts[current] || [];
+  arr.push({ date: nowStamp(), score, total: 6, typed });
+  if(arr.length > 20) arr.splice(0, arr.length - 20);
+  saveState();
+  renderHistory();
+  renderList();
+  updateHeader();
+}
+
+function renderReview(typed){
+  const t = DATA[current];
+  const ul = $("#reviewList");
+  ul.innerHTML = t.chunks.map((c, ci) => {
+    const ok = gradeOne(typed ? typed[ci] : "", c.answer);
+    return `<li><span class="rn">№${c.no}</span>
+      <span class="lab" style="color:var(--muted)">${esc(c.label)}</span>
+      ${ok ? `<span class="ok">${esc(c.answer)} ✓</span>`
+           : `<span class="bad">${esc((typed && typed[ci]) || "—")}</span><span class="fix">правильно: ${esc(c.answer)}</span>`}
+    </li>`;
+  }).join("");
+}
+
+function toggleReveal(){
+  revealed = !revealed;
+  $("#btnReveal").textContent = revealed ? "Скрыть ответы" : "Показать ответы";
+  const t = DATA[current];
+  t.chunks.forEach((c, ci) => {
+    const note = document.getElementById("note_" + ci);
+    const el = document.getElementById("blank_" + ci);
+    const ok = gradeOne(el.value, c.answer);
+    if(!note.innerHTML) note.innerHTML = ok ? `✓ ${esc(c.answer)}` : `правильно: <b>${esc(c.answer)}</b>`;
+    note.classList.toggle("show", revealed && !ok);
+    note.parentElement.classList.toggle("hasnote", revealed && !ok);
+    if(revealed && el.value.trim() === "") el.classList.remove("ok", "bad");
+  });
+  renderReview(t.chunks.map((_, ci) => document.getElementById("blank_" + ci).value));
+  $("#reviewBox").classList.toggle("show", revealed);
+  $("#resultBox").classList.add("show");
+  if(!$("#resultBox").classList.contains("good") && !$("#resultBox").classList.contains("mid") && !$("#resultBox").classList.contains("low")){
+    $("#resultBox").classList.add("mid");
+    $("#scoreLine").innerHTML = `Разбор ответов`;
+    $("#scoreTip").textContent = "Правильные ответы показаны в разборе под текстом.";
+  }
+}
+
+function resetAll(){
+  const t = DATA[current];
+  t.chunks.forEach((_, ci) => {
+    const el = document.getElementById("blank_" + ci);
+    el.value = "";
+    el.classList.remove("ok", "bad");
+    const note = document.getElementById("note_" + ci);
+    note.innerHTML = ""; note.classList.remove("show");
+    note.parentElement.classList.remove("hasnote");
+  });
+  $("#textbody").classList.remove("checked");
+  revealed = false;
+  $("#btnReveal").textContent = "Показать ответы";
+  $("#resultBox").classList.remove("show", "good", "mid", "low");
+  $("#reviewBox").classList.remove("show");
+  const first = document.getElementById("blank_0");
+  if(first) first.focus();
+}
+
+/* ---------- отчёт ---------- */
+function buildSummary(){
+  const name = state.name.trim() || "без имени";
+  const counts = { none: 0, err: 0, ok: 0 };
+  let totalScore = 0, totalMax = 0, attemptsCount = 0;
+  DATA.forEach((_, i) => {
+    counts[textStatus(i)]++;
+    (state.attempts[i] || []).forEach(a => { totalScore += a.score; totalMax += a.total; attemptsCount++; });
+  });
+  const lines = [];
+  lines.push(`📘 ФИПИ · Задания по словообразованию (тексты 29–34)`);
+  lines.push(`👤 Ученик: ${name}`);
+  lines.push(`📊 Прогресс: текстов освоено ${counts.ok}/73 · с ошибками ${counts.err} · не начато ${counts.none}`);
+  if(attemptsCount) lines.push(`📈 Попыток всего: ${attemptsCount} · суммарно верно ${totalScore}/${totalMax} пропусков`);
+  // последние попытки
+  const recent = [];
+  DATA.forEach((t, i) => {
+    const arr = state.attempts[i] || [];
+    if(arr.length) recent.push({ i, t, a: arr[arr.length - 1] });
+  });
+  if(recent.length){
+    lines.push(``);
+    lines.push(`Последние результаты:`);
+    recent.slice(-10).reverse().forEach(r => {
+      const mark = r.a.score === 6 ? "✅" : r.a.score >= 4 ? "🟡" : "🔴";
+      lines.push(`${mark} ${r.t.title_en} / ${r.t.title} — ${r.a.score}/6 (${r.a.date})`);
+    });
+  }else{
+    lines.push(``);
+    lines.push(`Попыток пока нет.`);
+  }
+  return lines.join("\n");
+}
+
+function buildFullReport(){
+  const name = state.name.trim() || "без имени";
+  const L = [];
+  L.push(`ОТЧЁТ ПО ТРЕНАЖЁРУ «ЗАДАНИЯ ФИПИ · ТЕКСТЫ С ПРОПУСКАМИ»`);
+  L.push(`Ученик: ${name}`);
+  L.push(`Дата отчёта: ${nowStamp()}`);
+  L.push(`Источник: Открытый банк заданий ФИПИ (версия от 18.12.2027), тексты с пропусками 29–34`);
+  L.push(`Всего текстов: 73 · всего пропусков: 438`);
+  L.push(``);
+  L.push(`СВОДКА`);
+  L.push(buildSummary());
+  L.push(``);
+  L.push(``.padEnd(52, "="));
+  L.push(`ПОДРОБНО ПО ТЕКСТАМ (все попытки)`);
+  DATA.forEach((t, i) => {
+    const arr = state.attempts[i] || [];
+    if(!arr.length) return;
+    L.push(``);
+    L.push(`Текст ${t.idx}. ${t.title_en} / ${t.title} (стр. ${t.p1}–${t.p2})`);
+    L.push(`Правильные ответы: ` + t.chunks.map(c => `№${c.no} ${c.answer}`).join(", "));
+    arr.forEach((a, k) => {
+      L.push(`  Попытка ${k + 1} — ${a.date} — ${a.score}/${a.total}`);
+      t.chunks.forEach((c, ci) => {
+        const w = (a.typed && a.typed[ci]) || "";
+        const ok = gradeOne(w, c.answer);
+        L.push(`     №${c.no} [${c.label}] набрано: ${w || "—"} ${ok ? "✓" : "✗ (правильно: " + c.answer + ")"}`);
+      });
+    });
+    const best = bestScore(i);
+    L.push(`  Лучший результат: ${best}/6 · статус: ${statusLabel(textStatus(i))}`);
+  });
+  const empty = DATA.filter((_, i) => !(state.attempts[i] || []).length);
+  if(empty.length){
+    L.push(``);
+    L.push(`БЕЗ ПОПЫТОК (${empty.length}): ` + empty.map(t => t.title).join("; "));
+  }
+  return L.join("\n");
+}
+
+function openReport(){
+  $("#reportText").value = buildSummary();
+  $("#reportOverlay").classList.add("show");
+}
+function closeReport(){ $("#reportOverlay").classList.remove("show"); }
+
+/* ---------- навигация и шапка ---------- */
+function selectText(i){
+  if(i < 0 || i >= DATA.length) return;
+  current = i;
+  renderList();
+  renderText();
+}
+function updateHeader(){
+  const counts = { ok: 0 };
+  DATA.forEach((_, i) => { if(textStatus(i) === "ok") counts.ok++; });
+  const done = counts.ok;
+  $("#pbarFill").style.width = (done / DATA.length * 100) + "%";
+  let attemptsCount = 0, totalScore = 0, totalMax = 0;
+  DATA.forEach((_, i) => (state.attempts[i] || []).forEach(a => {
+    attemptsCount++; totalScore += a.score; totalMax += a.total;
+  }));
+  $("#hnums").innerHTML =
+    `освоено <b>${done}/${DATA.length}</b>` +
+    (attemptsCount ? ` · верно <b>${totalScore}/${totalMax}</b>` : "");
+}
+
+/* ---------- старт ---------- */
+loadState();
+$("#studentName").value = state.name;
+$("#studentName").addEventListener("input", e => { state.name = e.target.value; saveState(); });
+$("#search").addEventListener("input", renderList);
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  c.classList.add("on");
+  filter = c.dataset.f;
+  renderList();
+}));
+$("#btnPrev").addEventListener("click", () => selectText(current - 1));
+$("#btnNext").addEventListener("click", () => selectText(current + 1));
+$("#btnReport").addEventListener("click", openReport);
+$("#btnReport2").addEventListener("click", openReport);
+$("#btnCloseReport").addEventListener("click", closeReport);
+$("#reportOverlay").addEventListener("click", e => { if(e.target === $("#reportOverlay")) closeReport(); });
+$("#btnCopy").addEventListener("click", async () => {
+  const text = $("#reportText").value;
+  try{
+    await navigator.clipboard.writeText(text);
+    $("#btnCopy").textContent = "✅ Скопировано";
+  }catch(e){
+    $("#reportText").select();
+    try{ document.execCommand("copy"); $("#btnCopy").textContent = "✅ Скопировано"; }
+    catch(e2){ $("#btnCopy").textContent = "Выделите текст и скопируйте вручную"; }
+  }
+  setTimeout(() => $("#btnCopy").textContent = "📋 Копировать сводку", 1600);
+});
+$("#btnDownload").addEventListener("click", () => {
+  const text = buildFullReport();
+  try{
+    const blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    const nm = (state.name.trim() || "отчёт").replace(/[^\wа-яА-ЯёЁ \-]+/g, "").trim() || "отчёт";
+    a.download = `ФИПИ_тексты_${nm}_${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  }catch(e){
+    alert("Скачивание недоступно в этом окне. Используйте «Копировать сводку».");
+  }
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeReport();
+});
+
+renderList();
+renderText();
+updateHeader();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c28ede7978f3b0',t:'MTc5NzY0Mjk0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c28ede7978f3b0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
